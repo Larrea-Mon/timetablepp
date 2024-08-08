@@ -7,6 +7,7 @@ import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Models/subject.dart';
+import 'package:timetablepp/Pages/TimetablePages/Weekview_and_Lessons/edit_lesson_page.dart';
 
 class WeekviewBackend {
   WeekviewBackend._privateConstructor();
@@ -16,7 +17,6 @@ class WeekviewBackend {
   factory WeekviewBackend() {
     return _instance;
   }
-
 
   List<DateTime> getDatesForWeekView() {
     //EN DESUSO TOTAL
@@ -245,43 +245,7 @@ class WeekviewBackend {
     return result;
   }
 
-  List<TimePlannerTask> getTasks() {
-    List<TimePlannerTask> result = List.empty(growable: true);
-
-    int counter = 0;
-    for (var i = 0; i < 6; i++) {
-      int dayMod = (i + SettingsController().getFirstDayOfTheWeek()) % 7;
-      if (SettingsController().getIsDayActive(day: dayMod)) {
-        debugPrint(
-            '[WeekviewBackend]: GetTasks: Pintando las tasks del dia de la semana: $dayMod');
-        List<Lesson> lessons = getLessonsDay(day: dayMod);
-        debugPrint(
-            '[WeekviewBackend]: GetTasks: Hay ${lessons.length} clases el día $dayMod');
-        for (var element in lessons) {
-          result.add(
-            TimePlannerTask(
-              color: MainController()
-                  .getColorFromName(element.subject.target!.color),
-              minutesDuration: element.getDuration(),
-              dateTime: TimePlannerDateTime(
-                  day: counter,
-                  hour: element.startHour,
-                  minutes: element.startMinute),
-              child: ListTile(
-                contentPadding: EdgeInsets.fromLTRB(5, 0, 5, 5),
-                isThreeLine: true,
-                title: Text(element.subject.target!.abv!),
-                subtitle: Text(element.subject.target!.place!, maxLines: 1,overflow: TextOverflow.fade, ),
-              ),
-            ),
-          );
-        }
-        counter++;
-      }
-    }
-
-    return result;
-  }
+  
 
   List<Lesson> getLessonsDay({required int day}) {
     debugPrint(

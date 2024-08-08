@@ -210,8 +210,8 @@ class _TimetableTimesRowState extends State<_TimetableTimesRow> {
           padding: EdgeInsets.fromLTRB(15, 20, 15, 0),
           child: RangeSlider(
               min: 0,
-              max: 24,
-              divisions: 23,
+              max: 23,
+              divisions: 22,
               values: currentRangeValues,
               labels: RangeLabels(
                 currentRangeValues.start.round().toString(),

@@ -46,7 +46,7 @@ class SettingsBatch {
   // AUTOSILENCE
   // HORARIO
   int weekviewStartTime = 8;
-  int weekviewEndTime = 24;
+  int weekviewEndTime = 23;
   
   @override
   toString() {
