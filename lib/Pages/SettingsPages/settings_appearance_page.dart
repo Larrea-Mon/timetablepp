@@ -20,7 +20,7 @@ class SettingsAppearancePage extends StatefulWidget {
 class _SettingsAppearancePageState extends State<SettingsAppearancePage> {
   _buildSettingsGeneralAppBar() {
     return AppBar(
-      title: Text('General'),
+      title: Text('Apariencia'),
     );
   }
 

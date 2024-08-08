@@ -10,6 +10,7 @@ import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Pages/SettingsPages/Timetable/settings_weekview_times_page.dart';
 import 'package:time_planner/time_planner.dart';
 import 'package:timetablepp/Pages/TimetablePages/Weekview_and_Lessons/add_lesson_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/Weekview_and_Lessons/edit_lesson_page.dart';
 
 
 class WeekViewPage extends StatefulWidget {
@@ -116,13 +117,13 @@ class MyCustomGridState extends State<MyCustomGrid> {
           result.add(
             TimePlannerTask(
               onTap: () async {
-                MainController().setCurrentLesson(element); //TODO MIRAR ESTE ERROR
-                /*await Navigator.push(
+                MainController().setCurrentLesson(element); 
+                await Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => EditLessonPage(),
                   ),
-                );*/
+                );
               },
               color: MainController()
                   .getColorFromName(element.subject.target!.color),

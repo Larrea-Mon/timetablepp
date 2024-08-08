@@ -221,32 +221,6 @@ class WeekviewBackend {
     return result;
   }
 
-  List<TimePlannerTask> getTasksDummy() {
-    List<TimePlannerTask> result = [
-      TimePlannerTask(
-        // background color for task
-        color: Colors.purple,
-        // day: Index of header, hour: Task will be begin at this hour
-        // minutes: Task will be begin at this minutes
-        dateTime: TimePlannerDateTime(day: 0, hour: 14, minutes: 30),
-        // Minutes duration of task
-        minutesDuration: 90,
-        // Days duration of task (use for multi days task)
-        daysDuration: 1,
-        onTap: () {
-          todoButton();
-        },
-        child: Text(
-          'this is a task',
-          style: TextStyle(color: Colors.grey[350], fontSize: 12),
-        ),
-      ),
-    ];
-    return result;
-  }
-
-  
-
   List<Lesson> getLessonsDay({required int day}) {
     debugPrint(
         '[WeekviewBackend]: getLessonsDay(): me han pedido el numero de clases del día de la semana:$day');

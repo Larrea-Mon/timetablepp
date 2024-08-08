@@ -33,18 +33,15 @@ class _HolderPageState extends State<HolderPage> {
         page = DashboardPage();
         break;
       case 1:
-        page = DayViewPage();
-        break;
-      case 2:
         page = WeekViewPage();
         break;
-      case 3:
+      case 2:
         page = TasksPage();
         break;
-      case 4:
+      case 3:
         page = HolidaysPage();
         break;
-      case 5:
+      case 4:
         page = SettingsPage();
         break;
       default:
@@ -63,10 +60,10 @@ class _HolderPageState extends State<HolderPage> {
                       icon: Icon(Icons.home),
                       label: Text('Dashboard'),
                     ),
-                    NavigationRailDestination(
+                    /*NavigationRailDestination(
                       icon: Icon(Icons.calendar_today),
                       label: Text('Dayview'),
-                    ),
+                    ),*/
                     NavigationRailDestination(
                       icon: Icon(Icons.calendar_month),
                       label: Text('Weekview'),

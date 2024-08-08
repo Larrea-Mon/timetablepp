@@ -51,6 +51,14 @@ class Lesson {
   TimeOfDay getEndTimeOfDay(){
     return TimeOfDay(hour: endHour, minute: endMinute);
   }
+  void setStartTimeOfDay(TimeOfDay startToD){
+    startHour = startToD.hour;
+    startMinute = startToD.minute;
+  }
+  void setEndTimeOfDay(TimeOfDay endToD){
+    endMinute = endToD.minute;
+    endHour = endToD.hour;
+  }
 
   int getDuration() {
     int result = 0;

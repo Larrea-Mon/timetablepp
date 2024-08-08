@@ -23,7 +23,7 @@ class _SettingsPageState extends State<SettingsPage> {
         body: ListView(
           children: <Widget>[
             ListTile(
-              title: Text('General'),
+              title: Text('Apariencia'),
               enabled: true,
               onTap: () {
                 debugPrint('General');

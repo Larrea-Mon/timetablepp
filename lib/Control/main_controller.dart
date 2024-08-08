@@ -7,6 +7,7 @@ import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 import 'package:timetablepp/Control/widget_controller.dart';
 import 'package:timetablepp/Models/holidayperiod.dart';
+import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Models/settingsbatch.dart';
 import 'package:timetablepp/Models/termperiod.dart';
 
@@ -38,7 +39,7 @@ class MainController {
       place: '',
       teacher: '',
       color: SubjectColors.sky.name);
-
+  late Lesson _currentLesson;
   // TERM PERIODS -
   TermPeriod getTermPeriod() {
     var result = DatabaseController().getTermPeriod(1);
@@ -57,7 +58,22 @@ class MainController {
     _termPeriod.end = end;
     DatabaseController().putTermPeriod(_termPeriod);
   } // TERM PERIODS
+  //CURRENT LESSON
+  Lesson getCurrentLesson(){
+    return _currentLesson;
+  }
+  void setCurrentLesson(Lesson lesson){
+    //debugPrint('[MainController]: setCurrentLesson: Antes era $_currentLesson y ahora es $lesson');
+    _currentLesson = lesson;
+  }
+  void pushCurrentLesson(){
+    DatabaseController().putLesson(_currentLesson);
+  }
+  void deleteCurrentLesson(){
+    DatabaseController().removeLesson(_currentLesson.id);
+  }
 
+  //CURRENT LESSON
   // CURRENT HOLIDAY
   HolidayPeriod getCurrentHoliday() {
     return _currentHolidayPeriod;

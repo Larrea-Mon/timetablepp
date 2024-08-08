@@ -27,22 +27,6 @@ class _SettingsNotificationsPageState extends State<SettingsNotificationsPage> {
           LessonNotifsTilesColumn(),
           HomeworkNotifsTilesColumn(),
           ExamNotifsTilesColumn(),
-          /*ListTile(
-            title: Text('TODO Notificacion de Examen'),
-            subtitle: Text('TODO dia(s) antes de la fecha de entrega'),
-            enabled: true,
-            onTap: () {
-              todoButton();
-            },
-          ),*/
-          /*ListTile(
-            title: Text('Notificacion de tiempo'),
-            subtitle: Text('TODO dia(s) antes de la fecha de entrega'),
-            enabled: true,
-            onTap: () {
-              todoButton();
-            },
-          ),*/
         ]).toList(),
       ),
     );
