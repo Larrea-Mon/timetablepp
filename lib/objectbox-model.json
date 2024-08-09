@@ -270,9 +270,43 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "9:7368758874876103490",
+      "lastPropertyId": "5:7577282479163522589",
+      "name": "Event",
+      "properties": [
+        {
+          "id": "1:1171856025296107092",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:3520624155636007130",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:8626217670903605258",
+          "name": "notes",
+          "type": 9
+        },
+        {
+          "id": "4:3437052345512141346",
+          "name": "type",
+          "type": 9
+        },
+        {
+          "id": "5:7577282479163522589",
+          "name": "date",
+          "type": 10
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "8:121648874015261506",
+  "lastEntityId": "9:7368758874876103490",
   "lastIndexId": "1:8338900709183299503",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",

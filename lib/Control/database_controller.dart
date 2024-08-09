@@ -5,6 +5,7 @@ import 'package:timetablepp/Models/holidayperiod.dart';
 import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Models/settingsbatch.dart';
 import 'package:timetablepp/Models/termperiod.dart';
+import 'package:timetablepp/Models/event.dart';
 
 import '../Models/subject.dart';
 import '../objectbox.g.dart';
@@ -25,6 +26,7 @@ class DatabaseController {
   final Box<Subject> _subjectBox = objectbox.store.box<Subject>();
   final Box<SettingsBatch> _settingsBox = objectbox.store.box<SettingsBatch>();
   final Box<Lesson> _lessonsBox = objectbox.store.box<Lesson>();
+  final Box<Event> _eventsBox = objectbox.store.box<Event>();
   // TERMPERIOD
   TermPeriod getTermPeriod(int id) {
     var result = _termPeriodBox.get(id);
@@ -90,6 +92,49 @@ class DatabaseController {
   }
 
   //SUBJECT
+  //EVENT
+  Event getEvent(int id) {
+    var result = _eventsBox.get(id);
+    if (result != null) {
+      return result;
+    } else {
+      result = Event(
+          name: '',
+          date: DateTime.fromMicrosecondsSinceEpoch(1),
+          notes: '',
+          type: EventTypes.other.name);
+    }
+    return result;
+  }
+
+  void putEvent(Event event) {
+    _eventsBox.put(event);
+  }
+
+  void removeEvent(int id) {
+    _subjectBox.remove(id);
+  }
+
+  List<Event> getAllEvents() {
+    return _eventsBox.getAll();
+  }
+
+  int removeAllEvents() {
+    return _eventsBox.removeAll();
+  }
+
+  List<Event> getAllEventsType(EventTypes type) {
+    List<Event> base = _eventsBox.getAll();
+    List<Event> result = List<Event>.empty(growable: true);
+    for (var element in base) {
+      if (element.getType() == type) {
+        result.add(element);
+      }
+    }
+    return result;
+  }
+
+  //EVENT
   //HOLIDAYS
   HolidayPeriod getHolidayPeriod(int id) {
     var result = _holidaysBox.get(id);

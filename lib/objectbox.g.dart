@@ -14,6 +14,7 @@ import 'package:objectbox/internal.dart'
 import 'package:objectbox/objectbox.dart' as obx;
 import 'package:objectbox_sync_flutter_libs/objectbox_sync_flutter_libs.dart';
 
+import 'Models/event.dart';
 import 'Models/holidayperiod.dart';
 import 'Models/lesson.dart';
 import 'Models/settingsbatch.dart';
@@ -289,6 +290,40 @@ final _entities = <obx_int.ModelEntity>[
             flags: 0)
       ],
       relations: <obx_int.ModelRelation>[],
+      backlinks: <obx_int.ModelBacklink>[]),
+  obx_int.ModelEntity(
+      id: const obx_int.IdUid(9, 7368758874876103490),
+      name: 'Event',
+      lastPropertyId: const obx_int.IdUid(5, 7577282479163522589),
+      flags: 0,
+      properties: <obx_int.ModelProperty>[
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(1, 1171856025296107092),
+            name: 'id',
+            type: 6,
+            flags: 1),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(2, 3520624155636007130),
+            name: 'name',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(3, 8626217670903605258),
+            name: 'notes',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(4, 3437052345512141346),
+            name: 'type',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(5, 7577282479163522589),
+            name: 'date',
+            type: 10,
+            flags: 0)
+      ],
+      relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[])
 ];
 
@@ -327,7 +362,7 @@ Future<obx.Store> openStore(
 obx_int.ModelDefinition getObjectBoxModel() {
   final model = obx_int.ModelInfo(
       entities: _entities,
-      lastEntityId: const obx_int.IdUid(8, 121648874015261506),
+      lastEntityId: const obx_int.IdUid(9, 7368758874876103490),
       lastIndexId: const obx_int.IdUid(1, 8338900709183299503),
       lastRelationId: const obx_int.IdUid(0, 0),
       lastSequenceId: const obx_int.IdUid(0, 0),
@@ -613,6 +648,47 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 const fb.Int64Reader().vTableGet(buffer, rootOffset, 56, 0);
 
           return object;
+        }),
+    Event: obx_int.EntityDefinition<Event>(
+        model: _entities[5],
+        toOneRelations: (Event object) => [],
+        toManyRelations: (Event object) => {},
+        getId: (Event object) => object.id,
+        setId: (Event object, int id) {
+          object.id = id;
+        },
+        objectToFB: (Event object, fb.Builder fbb) {
+          final nameOffset = fbb.writeString(object.name);
+          final notesOffset = fbb.writeString(object.notes);
+          final typeOffset = fbb.writeString(object.type);
+          fbb.startTable(6);
+          fbb.addInt64(0, object.id);
+          fbb.addOffset(1, nameOffset);
+          fbb.addOffset(2, notesOffset);
+          fbb.addOffset(3, typeOffset);
+          fbb.addInt64(4, object.date.millisecondsSinceEpoch);
+          fbb.finish(fbb.endTable());
+          return object.id;
+        },
+        objectFromFB: (obx.Store store, ByteData fbData) {
+          final buffer = fb.BufferContext(fbData);
+          final rootOffset = buffer.derefObject(0);
+          final nameParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 6, '');
+          final dateParam = DateTime.fromMillisecondsSinceEpoch(
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 12, 0));
+          final notesParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 8, '');
+          final typeParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 10, '');
+          final object = Event(
+              name: nameParam,
+              date: dateParam,
+              notes: notesParam,
+              type: typeParam)
+            ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+
+          return object;
         })
   };
 
@@ -808,4 +884,25 @@ class SettingsBatch_ {
   /// See [SettingsBatch.weekviewEndTime].
   static final weekviewEndTime =
       obx.QueryIntegerProperty<SettingsBatch>(_entities[4].properties[23]);
+}
+
+/// [Event] entity fields to define ObjectBox queries.
+class Event_ {
+  /// See [Event.id].
+  static final id = obx.QueryIntegerProperty<Event>(_entities[5].properties[0]);
+
+  /// See [Event.name].
+  static final name =
+      obx.QueryStringProperty<Event>(_entities[5].properties[1]);
+
+  /// See [Event.notes].
+  static final notes =
+      obx.QueryStringProperty<Event>(_entities[5].properties[2]);
+
+  /// See [Event.type].
+  static final type =
+      obx.QueryStringProperty<Event>(_entities[5].properties[3]);
+
+  /// See [Event.date].
+  static final date = obx.QueryDateProperty<Event>(_entities[5].properties[4]);
 }
