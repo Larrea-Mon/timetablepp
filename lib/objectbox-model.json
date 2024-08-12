@@ -273,7 +273,7 @@
     },
     {
       "id": "9:7368758874876103490",
-      "lastPropertyId": "5:7577282479163522589",
+      "lastPropertyId": "7:745669230237525194",
       "name": "Event",
       "properties": [
         {
@@ -301,13 +301,26 @@
           "id": "5:7577282479163522589",
           "name": "date",
           "type": 10
+        },
+        {
+          "id": "6:4946658903920445807",
+          "name": "status",
+          "type": 1
+        },
+        {
+          "id": "7:745669230237525194",
+          "name": "subjectId",
+          "type": 11,
+          "flags": 520,
+          "indexId": "2:5770692413815420973",
+          "relationTarget": "Subject"
         }
       ],
       "relations": []
     }
   ],
   "lastEntityId": "9:7368758874876103490",
-  "lastIndexId": "1:8338900709183299503",
+  "lastIndexId": "2:5770692413815420973",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
   "modelVersion": 5,

@@ -99,10 +99,12 @@ class DatabaseController {
       return result;
     } else {
       result = Event(
-          name: '',
-          date: DateTime.fromMicrosecondsSinceEpoch(1),
-          notes: '',
-          type: EventTypes.other.name);
+        name: '',
+        date: DateTime.fromMicrosecondsSinceEpoch(1),
+        notes: '',
+        type: EventTypes.other.name,
+        status: false,
+      );
     }
     return result;
   }

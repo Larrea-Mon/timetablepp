@@ -58,18 +58,22 @@ class MainController {
     _termPeriod.end = end;
     DatabaseController().putTermPeriod(_termPeriod);
   } // TERM PERIODS
+
   //CURRENT LESSON
-  Lesson getCurrentLesson(){
+  Lesson getCurrentLesson() {
     return _currentLesson;
   }
-  void setCurrentLesson(Lesson lesson){
+
+  void setCurrentLesson(Lesson lesson) {
     //debugPrint('[MainController]: setCurrentLesson: Antes era $_currentLesson y ahora es $lesson');
     _currentLesson = lesson;
   }
-  void pushCurrentLesson(){
+
+  void pushCurrentLesson() {
     DatabaseController().putLesson(_currentLesson);
   }
-  void deleteCurrentLesson(){
+
+  void deleteCurrentLesson() {
     DatabaseController().removeLesson(_currentLesson.id);
   }
 

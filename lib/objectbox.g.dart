@@ -294,7 +294,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
       id: const obx_int.IdUid(9, 7368758874876103490),
       name: 'Event',
-      lastPropertyId: const obx_int.IdUid(5, 7577282479163522589),
+      lastPropertyId: const obx_int.IdUid(7, 745669230237525194),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
@@ -321,7 +321,19 @@ final _entities = <obx_int.ModelEntity>[
             id: const obx_int.IdUid(5, 7577282479163522589),
             name: 'date',
             type: 10,
-            flags: 0)
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(6, 4946658903920445807),
+            name: 'status',
+            type: 1,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(7, 745669230237525194),
+            name: 'subjectId',
+            type: 11,
+            flags: 520,
+            indexId: const obx_int.IdUid(2, 5770692413815420973),
+            relationTarget: 'Subject')
       ],
       relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[])
@@ -363,7 +375,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
   final model = obx_int.ModelInfo(
       entities: _entities,
       lastEntityId: const obx_int.IdUid(9, 7368758874876103490),
-      lastIndexId: const obx_int.IdUid(1, 8338900709183299503),
+      lastIndexId: const obx_int.IdUid(2, 5770692413815420973),
       lastRelationId: const obx_int.IdUid(0, 0),
       lastSequenceId: const obx_int.IdUid(0, 0),
       retiredEntityUids: const [121648874015261506, 4022893133229700797],
@@ -651,7 +663,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         }),
     Event: obx_int.EntityDefinition<Event>(
         model: _entities[5],
-        toOneRelations: (Event object) => [],
+        toOneRelations: (Event object) => [object.subject],
         toManyRelations: (Event object) => {},
         getId: (Event object) => object.id,
         setId: (Event object, int id) {
@@ -661,12 +673,14 @@ obx_int.ModelDefinition getObjectBoxModel() {
           final nameOffset = fbb.writeString(object.name);
           final notesOffset = fbb.writeString(object.notes);
           final typeOffset = fbb.writeString(object.type);
-          fbb.startTable(6);
+          fbb.startTable(8);
           fbb.addInt64(0, object.id);
           fbb.addOffset(1, nameOffset);
           fbb.addOffset(2, notesOffset);
           fbb.addOffset(3, typeOffset);
           fbb.addInt64(4, object.date.millisecondsSinceEpoch);
+          fbb.addBool(5, object.status);
+          fbb.addInt64(6, object.subject.targetId);
           fbb.finish(fbb.endTable());
           return object.id;
         },
@@ -679,15 +693,20 @@ obx_int.ModelDefinition getObjectBoxModel() {
               const fb.Int64Reader().vTableGet(buffer, rootOffset, 12, 0));
           final notesParam = const fb.StringReader(asciiOptimization: true)
               .vTableGet(buffer, rootOffset, 8, '');
+          final statusParam =
+              const fb.BoolReader().vTableGet(buffer, rootOffset, 14, false);
           final typeParam = const fb.StringReader(asciiOptimization: true)
               .vTableGet(buffer, rootOffset, 10, '');
           final object = Event(
               name: nameParam,
               date: dateParam,
               notes: notesParam,
+              status: statusParam,
               type: typeParam)
             ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
-
+          object.subject.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 16, 0);
+          object.subject.attach(store);
           return object;
         })
   };
@@ -905,4 +924,12 @@ class Event_ {
 
   /// See [Event.date].
   static final date = obx.QueryDateProperty<Event>(_entities[5].properties[4]);
+
+  /// See [Event.status].
+  static final status =
+      obx.QueryBooleanProperty<Event>(_entities[5].properties[5]);
+
+  /// See [Event.subject].
+  static final subject =
+      obx.QueryRelationToOne<Event, Subject>(_entities[5].properties[6]);
 }

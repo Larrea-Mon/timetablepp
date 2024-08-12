@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
+import 'package:timetablepp/Models/event.dart';
 import 'package:timetablepp/Models/holidayperiod.dart';
 import 'package:timetablepp/Models/subject.dart';
 
@@ -14,138 +15,224 @@ class SettingsDebugPage extends StatefulWidget {
 }
 
 class _SettingsDebugPageState extends State<SettingsDebugPage> {
+  AppBar _buildDebugAppbar() {
+    return AppBar(
+      title: Text('Debug'),
+
+      /*actions: <Widget>[
+    PopupMenuButton(itemBuilder: itemBuilder)
+  ],*/
+    );
+  }
+
+  ListTile _buildAddHolidaysTile() {
+    return ListTile(
+      title: Text('Añade Vacaciones'),
+      //subtitle: Text('TODO Light'),
+      enabled: true,
+      onTap: () {
+        debugAddHolidays();
+        List<HolidayPeriod> holidays =
+            DatabaseController().getAllHolidayPeriods();
+        for (var i = 0; i < holidays.length; i++) {
+          debugPrint('$i');
+          debugPrint(holidays[i].toString());
+        }
+        Fluttertoast.showToast(
+          msg: 'Añadidas',
+        );
+      },
+    );
+  }
+
+  ListTile _buildRemoveHolidaysTile() {
+    return ListTile(
+      title: Text('Borra todas las vacaciones'),
+      //subtitle: Text('TODO Light'),
+      enabled: true,
+      onTap: () {
+        int i = DatabaseController().deleteHolidays();
+
+        Fluttertoast.showToast(
+          msg: 'Eliminadas $i vacaciones',
+        );
+      },
+    );
+  }
+
+  ListTile _buildAddSubjectsTile() {
+    return ListTile(
+      title: Text('Añade Asignaturas'),
+      //subtitle: Text('TODO Light'),
+      enabled: true,
+      onTap: () {
+        debugAddSubjects();
+        Fluttertoast.showToast(
+          msg: 'Añadidas Asignaturas',
+        );
+      },
+    );
+  }
+
+  ListTile _buildRemoveSubjectsTile() {
+    return ListTile(
+      title: Text('Borra todas las Asignaturas'),
+      //subtitle: Text('TODO Light'),
+      enabled: true,
+      onTap: () {
+        int i = DatabaseController().deleteAllSubjects();
+
+        Fluttertoast.showToast(
+          msg: 'Eliminadas $i asignaturas',
+        );
+      },
+    );
+  }
+
+  ListTile _buildViewAllSettingsTile() {
+    return ListTile(
+      title: Text('Ver todas las opciones'),
+      enabled: true,
+      onTap: () {
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              title: Text('settingsbatch'),
+              content: Text(SettingsController().getAllSettings().toString()),
+              actions: [
+                TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Text('ok'))
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  ListTile _buildRemoveLessonsTile() {
+    return ListTile(
+      title: Text('Borra todas las Lessons'),
+      //subtitle: Text('TODO Light'),
+      enabled: true,
+      onTap: () {
+        int i = DatabaseController().deleteAllLessons();
+
+        Fluttertoast.showToast(
+          msg: 'Eliminadas $i Lessons',
+        );
+      },
+    );
+  }
+
+  _buildViewLessonsTile() {
+    return ListTile(
+      title: Text('Ver todas las Lessons'),
+      enabled: true,
+      onTap: () {
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              title: Text('lessons'),
+              content: Text(DatabaseController().getAllLessons().toString()),
+              actions: [
+                TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Text('ok'))
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  _buildAddEventsTile() {
+    return ListTile(
+      title: Text('Añade Eventos'),
+      enabled: true,
+      onTap: () async {
+        debugAddEvents();
+        Fluttertoast.showToast(msg: 'Añadidos Events');
+      },
+    );
+  }
+
+  _buildRemoveEventsTile() {
+    return ListTile(
+      title: Text('Borra todas los Eventos'),
+      //subtitle: Text('TODO Light'),
+      enabled: true,
+      onTap: () {
+        int i = DatabaseController().removeAllEvents();
+
+        Fluttertoast.showToast(
+          msg: 'Eliminadas $i eventos',
+        );
+      },
+    );
+  }
+
+  _buildViewAllEventsTile() {
+    return ListTile(
+      title: Text('Ver todas las Events'),
+      enabled: true,
+      onTap: () {
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              title: Text('Eventos'),
+              content: Text(DatabaseController().getAllEvents().toString()),
+              actions: [
+                TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Text('ok'))
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: settingsDebugAppBar,
-        body: ListView(
-          children: <Widget>[
-            ListTile(
-              title: Text('Añade Vacaciones'),
-              //subtitle: Text('TODO Light'),
-              enabled: true,
-              onTap: () {
-                debugAddHolidays();
-                List<HolidayPeriod> holidays =
-                    DatabaseController().getAllHolidayPeriods();
-                for (var i = 0; i < holidays.length; i++) {
-                  debugPrint('$i');
-                  debugPrint(holidays[i].toString());
-                }
-
-                Fluttertoast.showToast(
-                  msg: 'Añadidas',
-                );
-              },
-            ),
-            ListTile(
-              title: Text('Borra todas las vacaciones'),
-              //subtitle: Text('TODO Light'),
-              enabled: true,
-              onTap: () {
-                int i = DatabaseController().deleteHolidays();
-
-                Fluttertoast.showToast(
-                  msg: 'Eliminadas $i vacaciones',
-                );
-              },
-            ),
-            ListTile(
-              title: Text('Añade Asignaturas'),
-              //subtitle: Text('TODO Light'),
-              enabled: true,
-              onTap: () {
-                debugAddSubjects();
-
-                Fluttertoast.showToast(
-                  msg: 'Añadidas Asignaturas',
-                );
-              },
-            ),
-            ListTile(
-              title: Text('Borra todas las Asignaturas'),
-              //subtitle: Text('TODO Light'),
-              enabled: true,
-              onTap: () {
-                int i = DatabaseController().deleteAllSubjects();
-
-                Fluttertoast.showToast(
-                  msg: 'Eliminadas $i asignaturas',
-                );
-              },
-            ),
-            ListTile(
-              title: Text('Ver todas las opciones'),
-              enabled: true,
-              onTap: () {
-                showDialog(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (BuildContext context) {
-                    return AlertDialog(
-                      title: Text('settingsbatch'),
-                      content: Text(
-                          SettingsController().getAllSettings().toString()),
-                      actions: [
-                        TextButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            child: Text('ok'))
-                      ],
-                    );
-                  },
-                );
-              },
-            ),
-            ListTile(
-              title: Text('Borra todas las Lessons'),
-              //subtitle: Text('TODO Light'),
-              enabled: true,
-              onTap: () {
-                int i = DatabaseController().deleteAllLessons();
-
-                Fluttertoast.showToast(
-                  msg: 'Eliminadas $i Lessons',
-                );
-              },
-            ), 
-            ListTile(
-              title: Text('Ver todas las Lessons'),
-              enabled: true,
-              onTap: () {
-                showDialog(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (BuildContext context) {
-                    return AlertDialog(
-                      title: Text('lessons'),
-                      content: Text(
-                          DatabaseController().getAllLessons().toString()),
-                      actions: [
-                        TextButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            child: Text('ok'))
-                      ],
-                    );
-                  },
-                );
-              },
-            ), 
-          ],
-        ));
+      appBar: _buildDebugAppbar(),
+      body: ListView(
+        children: <Widget>[
+          _buildViewAllSettingsTile(),
+          //holidays
+          _buildAddHolidaysTile(),
+          _buildRemoveHolidaysTile(),
+          //subjects
+          _buildAddSubjectsTile(),
+          _buildRemoveSubjectsTile(),
+          //lessons
+          _buildRemoveLessonsTile(),
+          _buildViewLessonsTile(),
+          //events
+          _buildAddEventsTile(),
+          _buildRemoveEventsTile(),
+          _buildViewAllEventsTile(),
+        ],
+      ),
+    );
   }
 }
-
-AppBar settingsDebugAppBar = AppBar(
-  title: Text('Debug'),
-
-  /*actions: <Widget>[
-    PopupMenuButton(itemBuilder: itemBuilder)
-  ],*/
-);
 
 void debugAddHolidays() {
   DatabaseController().putHolidayPeriod(HolidayPeriod(
@@ -204,4 +291,37 @@ void debugAddSubjects() {
       teacher: 'Profe 3',
       place: "E126",
       color: SubjectColors.forest.name));
+}
+
+void debugAddEvents() {
+  Event exam1 = Event(
+    name: 'Examen',
+    date: DateTime(DateTime.april),
+    notes: 'Notas 1',
+    type: EventTypes.exam.name,
+    status: false,
+  );
+  exam1.subject.target = DatabaseController().getAllSubjects().first;
+  
+  Event exam2 = Event(
+      name: 'Entrega Final',
+      date: DateTime(2024, 09, 25),
+      notes: 'Muerte',
+      status: false,
+      type: EventTypes.exam.name);
+  exam2.subject.target = DatabaseController().getAllSubjects()[1];
+
+  DatabaseController().putEvent(exam1);
+  DatabaseController().putEvent(exam2);
+  
+  Event homework1 = Event(
+    name: 'entrega de mates',
+    date: DateTime(DateTime.april),
+    notes: 'Notas 3',
+    type:  EventTypes.homework.name,
+    status: false,
+  );
+
+  DatabaseController().putEvent(homework1);
+
 }
