@@ -1,5 +1,6 @@
 // ignore_for_file:  prefer_final_fields, prefer_const_constructors, unused_field
 
+import 'package:flutter/material.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 import 'package:timetablepp/Models/holidayperiod.dart';
 import 'package:timetablepp/Models/lesson.dart';
@@ -80,7 +81,10 @@ class DatabaseController {
   }
 
   void removeSubject(int id) {
+    int i = removeSubjectEvents(id);
+    int j = removeSubjectLessons(id);
     _subjectBox.remove(id);
+    debugPrint('[DatabaseController]: removeSubject(): Borrado Subject $id con $i eventos y $j asignaturas.');
   }
 
   List<Subject> getAllSubjects() {
@@ -114,11 +118,23 @@ class DatabaseController {
   }
 
   void removeEvent(int id) {
-    _subjectBox.remove(id);
+    _eventsBox.remove(id);
   }
 
   List<Event> getAllEvents() {
     return _eventsBox.getAll();
+  }
+
+  int removeSubjectEvents(int id) {
+    int i = 0;
+    List<Event> events = getAllEvents();
+    for (var element in events) {
+      if (element.subject.target?.id == id) {
+        removeEvent(element.id);
+        i++;
+      }
+    }
+    return i;
   }
 
   int removeAllEvents() {
@@ -218,6 +234,18 @@ class DatabaseController {
 
   int deleteAllLessons() {
     return _lessonsBox.removeAll();
+  }
+  
+  int removeSubjectLessons(int id) {
+    int i = 0;
+    List<Lesson> lessons = getAllLessons();
+    for (var element in lessons) {
+      if (element.subject.target?.id == id) {
+        removeLesson(element.id);
+        i++;
+      }
+    }
+    return i;
   }
 
   //LESSON ACABA AQUI

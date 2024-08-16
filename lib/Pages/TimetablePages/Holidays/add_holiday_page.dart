@@ -28,6 +28,10 @@ class _AddHolidayPageState extends State<AddHolidayPage> {
     return TextField(
       controller: myController,
       decoration: InputDecoration(
+        prefixIcon: Padding(
+          padding: const EdgeInsets.fromLTRB(0, 0, 36, 16),
+          child: Icon(Icons.sort),
+        ),
         contentPadding: EdgeInsets.fromLTRB(12, 4, 12, 4),
         hintStyle: TextStyle(color: Colors.grey[150]),
         hintText: ('Nombre del festivo'),
@@ -42,7 +46,6 @@ class _AddHolidayPageState extends State<AddHolidayPage> {
     buildHolidayAppBar() {
       AppBar holidayAddAppBar = AppBar(
         title: Text('Añadir Festivo'),
-
         actions: <Widget>[
           helpButton(context),
           buildSaveHolidayIcon(myController, Icon(Icons.save), context),
@@ -52,17 +55,18 @@ class _AddHolidayPageState extends State<AddHolidayPage> {
     }
 
     return Scaffold(
-        appBar: buildHolidayAppBar(),
-        body: Column(
-          children: [
-            Container(
-              padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
-              child: buildNameTextField(),
-            ),
-            HolidayDateStartPicker(),
-            HolidayDateEndPicker(),
-          ],
-        ));
+      appBar: buildHolidayAppBar(),
+      body: Column(
+        children: [
+          Container(
+            padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
+            child: buildNameTextField(),
+          ),
+          HolidayDateStartPicker(),
+          HolidayDateEndPicker(),
+        ],
+      ),
+    );
   }
 }
 

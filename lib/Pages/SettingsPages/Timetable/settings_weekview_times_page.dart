@@ -6,7 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:path/path.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
-import 'package:timetablepp/Control/weekview_backend.dart';
+import 'package:timetablepp/Control/weekview_controller.dart';
 
 class SettingsTimesPage extends StatefulWidget {
   const SettingsTimesPage({super.key});

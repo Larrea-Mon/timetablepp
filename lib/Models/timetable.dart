@@ -6,7 +6,7 @@ import 'package:timetablepp/Models/holidayperiod.dart';
 import 'package:timetablepp/Models/subject.dart';
 import 'package:timetablepp/Models/termperiod.dart';
 
-//TODO poner el @Entity() cuando sea el momento
+//TODO poner el @Entity() cuando sea el momento creo que no volvemos aqui jefe
 class Timetable {
   @Id()
   int id = 0;

@@ -33,6 +33,7 @@ class MainController {
     end: null,
     name: '',
   );
+  
   Subject _currentSubject = Subject(
       name: 'New Subject',
       abv: '',
@@ -59,7 +60,7 @@ class MainController {
     DatabaseController().putTermPeriod(_termPeriod);
   } // TERM PERIODS
 
-  //CURRENT LESSON
+  //wa LESSON
   Lesson getCurrentLesson() {
     return _currentLesson;
   }

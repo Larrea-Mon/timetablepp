@@ -33,7 +33,7 @@ class _EditSubjectPageState extends State<EditSubjectPage> {
   buildDeleteButton() {
     return IconButton(
       onPressed: () => {
-        DatabaseController().removeSubject(subject.id),
+        DatabaseController().removeSubject(subject.id), //THIS WILL ALSO DELETE ALL RELATED EVENTS AND ETC
         Fluttertoast.showToast(msg: "Deleted ${subject.name}"),
         Navigator.pop(context),
       },

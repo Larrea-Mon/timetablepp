@@ -5,7 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
-import 'package:timetablepp/Control/weekview_backend.dart';
+import 'package:timetablepp/Control/weekview_controller.dart';
 import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Models/subject.dart';
 import 'package:timetablepp/Pages/SettingsPages/Timetable/settings_weekview_times_page.dart';
@@ -79,7 +79,7 @@ class _EditLessonPageState extends State<EditLessonPage> {
   );
 
   DropdownMenu _buildSubjectPickerDropDown() {
-    var list = WeekviewBackend().getAllSubjects();
+    var list = WeekviewController().getAllSubjects();
 
     List<DropdownMenuEntry> entriesList = List.empty(growable: true);
     for (var subject in list) {

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'SettingsPages/settings_a_page.dart';
 import 'TimetablePages/Holidays/holidays_page.dart';
-import 'TimetablePages/Tasks/tasks_page.dart';
+import 'TimetablePages/Events/events_page.dart';
 import 'TimetablePages/Weekview_and_Lessons/weekview_page.dart';
 import 'TimetablePages/dashboard_page.dart';
 import 'TimetablePages/dayview_page.dart';
@@ -36,7 +36,7 @@ class _HolderPageState extends State<HolderPage> {
         page = WeekViewPage();
         break;
       case 2:
-        page = TasksPage();
+        page = EventsPage();
         break;
       case 3:
         page = HolidaysPage();
@@ -70,7 +70,7 @@ class _HolderPageState extends State<HolderPage> {
                     ),
                     NavigationRailDestination(
                       icon: Icon(Icons.school_outlined),
-                      label: Text('Tasks'),
+                      label: Text('Exams'),
                     ),
                     NavigationRailDestination(
                       icon: Icon(Icons.airplane_ticket),

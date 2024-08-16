@@ -5,7 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 
-import 'package:timetablepp/Control/weekview_backend.dart';
+import 'package:timetablepp/Control/weekview_controller.dart';
 import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Pages/SettingsPages/Timetable/settings_weekview_times_page.dart';
 import 'package:time_planner/time_planner.dart';
@@ -110,7 +110,7 @@ class MyCustomGridState extends State<MyCustomGrid> {
       if (SettingsController().getIsDayActive(day: dayMod)) {
         debugPrint(
             '[WeekviewPage]: GetTasks: Pintando las tasks del dia de la semana: $dayMod');
-        List<Lesson> lessons = WeekviewBackend().getLessonsDay(day: dayMod);
+        List<Lesson> lessons = WeekviewController().getLessonsDay(day: dayMod);
         debugPrint(
             '[WeekviewPage]: GetTasks: Hay ${lessons.length} clases el día $dayMod');
         for (var element in lessons) {
@@ -158,7 +158,7 @@ class MyCustomGridState extends State<MyCustomGrid> {
       startHour: SettingsController().getWeekviewStartTime(),
       endHour: SettingsController().getWeekviewEndTime(),
       use24HourFormat: true,
-      headers: WeekviewBackend().getActiveDays(),
+      headers: WeekviewController().getActiveDays(),
       tasks: getTasks(),
       style:
           TimePlannerStyle(showScrollBar: true, cellWidth: 65, cellHeight: 65),

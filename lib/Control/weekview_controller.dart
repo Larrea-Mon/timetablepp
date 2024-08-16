@@ -9,12 +9,12 @@ import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Models/subject.dart';
 import 'package:timetablepp/Pages/TimetablePages/Weekview_and_Lessons/edit_lesson_page.dart';
 
-class WeekviewBackend {
-  WeekviewBackend._privateConstructor();
+class WeekviewController {
+  WeekviewController._privateConstructor();
 
-  static final WeekviewBackend _instance =
-      WeekviewBackend._privateConstructor();
-  factory WeekviewBackend() {
+  static final WeekviewController _instance =
+      WeekviewController._privateConstructor();
+  factory WeekviewController() {
     return _instance;
   }
 
