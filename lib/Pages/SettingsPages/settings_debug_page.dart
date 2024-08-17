@@ -28,7 +28,7 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   ListTile _buildAddHolidaysTile() {
     return ListTile(
       title: Text('Añade Vacaciones'),
-      //subtitle: Text('TODO Light'),
+
       enabled: true,
       onTap: () {
         debugAddHolidays();

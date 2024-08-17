@@ -44,7 +44,6 @@ class _SettingsPrivacyPageState extends State<SettingsPrivacyPage> {
 
 AppBar settingsTimesAppBar = AppBar(
   title: Text('Privacidad'),
-  //TODO poner un botón aqui?
 
   /*actions: <Widget>[
     PopupMenuButton(itemBuilder: itemBuilder)

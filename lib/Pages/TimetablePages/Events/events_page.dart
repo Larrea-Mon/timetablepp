@@ -1,7 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/events_controller.dart';
 import 'package:timetablepp/Control/main_controller.dart';
