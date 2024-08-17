@@ -1,6 +1,6 @@
 
 import 'package:objectbox/objectbox.dart';
-@Sync()
+//@Sync()
 @Entity()
 class Subject {
   @Id()
