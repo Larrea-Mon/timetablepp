@@ -64,7 +64,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1082845787115',
     projectId: 'timetablepp',
     storageBucket: 'timetablepp.appspot.com',
-    iosBundleId: 'com.example.timetablepp',
+    iosBundleId: 'com.larreadev.timetablepp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
@@ -73,7 +73,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1082845787115',
     projectId: 'timetablepp',
     storageBucket: 'timetablepp.appspot.com',
-    iosBundleId: 'com.example.timetablepp',
+    iosBundleId: 'com.larreadev.timetablepp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(

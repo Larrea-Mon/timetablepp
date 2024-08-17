@@ -1,4 +1,4 @@
-package com.example.timetablepp
+package com.larreadev.timetablepp
 
 import io.flutter.embedding.android.FlutterActivity
 
