@@ -4,7 +4,7 @@ import 'package:timetablepp/Models/subject.dart';
 
 //The event class corresponds to one-time events. They can have an associated subject, or they can be standalone
 //TODO notifs
-@Sync()
+//@Sync()
 @Entity()
 class Event {
   @Id()
