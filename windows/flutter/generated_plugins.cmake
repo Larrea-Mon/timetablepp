@@ -3,6 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  firebase_core
   objectbox_sync_flutter_libs
   permission_handler_windows
 )
