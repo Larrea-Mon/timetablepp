@@ -7,7 +7,6 @@ import 'package:timetablepp/Pages/SettingsPages/settings_appearance_page.dart';
 import 'package:timetablepp/Pages/SettingsPages/NotificationSettings/settings_notifications_page.dart';
 import 'package:timetablepp/Pages/SettingsPages/settings_privacy_page.dart';
 import 'package:timetablepp/Pages/SettingsPages/Timetable/settings_weekview_times_page.dart';
-import 'package:timetablepp/objectbox.g.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -17,22 +16,10 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
-  AppBar _buildSettingsAppBar() {
-    return AppBar(
-      title: Text('Ajustes'),
-      actions: [
-        IconButton(onPressed: () async {
-          //todoButton();
-          debugPrint(Sync.isAvailable().toString());
-        }, icon: Icon(Icons.group))
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: _buildSettingsAppBar(),
+        appBar: settingsAppBar,
         body: ListView(
           children: <Widget>[
             ListTile(
@@ -125,3 +112,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ));
   }
 }
+
+AppBar settingsAppBar = AppBar(
+  title: Text('Ajustes'),
+);

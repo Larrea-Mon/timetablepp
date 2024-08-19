@@ -8,7 +8,6 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Models/holidayperiod.dart';
-@Sync()
 @Entity()
 class TermPeriod {
   @Id()

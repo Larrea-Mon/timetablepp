@@ -28,7 +28,7 @@ final _entities = <obx_int.ModelEntity>[
       id: const obx_int.IdUid(1, 8580854761514221371),
       name: 'HolidayPeriod',
       lastPropertyId: const obx_int.IdUid(4, 2319572583605026503),
-      flags: 2,
+      flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
             id: const obx_int.IdUid(1, 2897001669363904909),
@@ -57,7 +57,7 @@ final _entities = <obx_int.ModelEntity>[
       id: const obx_int.IdUid(2, 3837368679985327568),
       name: 'Lesson',
       lastPropertyId: const obx_int.IdUid(9, 2912255091622510249),
-      flags: 2,
+      flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
             id: const obx_int.IdUid(1, 1126128243147593373),
@@ -103,7 +103,7 @@ final _entities = <obx_int.ModelEntity>[
       id: const obx_int.IdUid(4, 3744144578641230598),
       name: 'Subject',
       lastPropertyId: const obx_int.IdUid(6, 2056781321402505831),
-      flags: 2,
+      flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
             id: const obx_int.IdUid(1, 3164545630065121224),
@@ -142,7 +142,7 @@ final _entities = <obx_int.ModelEntity>[
       id: const obx_int.IdUid(6, 8770315610770758503),
       name: 'TermPeriod',
       lastPropertyId: const obx_int.IdUid(3, 3192627378815697225),
-      flags: 2,
+      flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
             id: const obx_int.IdUid(1, 6182410182531718172),
@@ -166,7 +166,7 @@ final _entities = <obx_int.ModelEntity>[
       id: const obx_int.IdUid(7, 1394606018714506811),
       name: 'SettingsBatch',
       lastPropertyId: const obx_int.IdUid(27, 4129442094788052365),
-      flags: 2,
+      flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
             id: const obx_int.IdUid(1, 2913842438045222602),
@@ -295,7 +295,7 @@ final _entities = <obx_int.ModelEntity>[
       id: const obx_int.IdUid(9, 7368758874876103490),
       name: 'Event',
       lastPropertyId: const obx_int.IdUid(7, 745669230237525194),
-      flags: 2,
+      flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
             id: const obx_int.IdUid(1, 1171856025296107092),

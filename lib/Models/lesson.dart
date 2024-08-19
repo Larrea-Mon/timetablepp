@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:objectbox/objectbox.dart';
 import 'package:timetablepp/Models/subject.dart';
-@Sync()
+
 @Entity()
 class Lesson {
   @Id()
