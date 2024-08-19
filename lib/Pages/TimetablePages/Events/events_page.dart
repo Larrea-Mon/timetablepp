@@ -1,4 +1,4 @@
-// ignore_for_file: prefer_const_constructors
+// ignore_for_file: prefer_const_constructors, unnecessary_string_interpolations, prefer_adjacent_string_concatenation
 
 import 'package:flutter/material.dart';
 import 'package:timetablepp/Control/database_controller.dart';
@@ -54,7 +54,6 @@ class _EventsPageState extends State<EventsPage> {
               color: MainController()
                   .getColorFromName(myExam.subject.target!.color),
             ),
-            // ignore: unnecessary_string_interpolations
             title: Text('${myExam.name}'),
             isThreeLine: true,
             subtitle: Text(
