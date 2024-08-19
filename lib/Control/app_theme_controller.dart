@@ -1,4 +1,4 @@
-// ignore_for_file: , prefer_final_fields, prefer_const_constructors, unused_import, unused_local_variable
+// ignore_for_file:prefer_final_fields, prefer_const_constructors, unused_import, unused_local_variable
 
 import 'package:flutter/material.dart';
 import 'package:path/path.dart';
