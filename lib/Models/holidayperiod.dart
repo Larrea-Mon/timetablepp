@@ -4,7 +4,6 @@ import 'dart:async';
 import 'package:objectbox/objectbox.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart';
-import 'package:sqflite/sqflite.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 @Entity()
 class HolidayPeriod {

@@ -7,7 +7,11 @@ import 'package:path/path.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Models/subject.dart';
+import 'package:timetablepp/Pages/SettingsPages/settings_a_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/Events/events_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/Holidays/holidays_page.dart';
 import 'package:timetablepp/Pages/TimetablePages/Subjects/add_subject_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/Weekview_and_Lessons/weekview_page.dart';
 import 'package:timetablepp/objectbox.g.dart';
 
 import 'Subjects/edit_subject_page.dart';
@@ -23,8 +27,7 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     AppBar dashboardAppBar = AppBar(
-      title: Text('Main Page'),
-
+      title: Text('Panel Principal'),
     );
 
     buildUpcomingCard() {
@@ -33,9 +36,9 @@ class _DashboardPageState extends State<DashboardPage> {
         elevation: 2.0,
         child: ListTile(
           isThreeLine: true,
-          title: Text("Upcoming"),
+          title: Text("Próximamente:"),
           subtitle: Text(
-              "TODO overdue tasks, TODO due today, TODO due tomorrow\nTODO upcoming Tasks\nTODO upcoming exams"),
+              "0 Tareas atrasadas\n 1 Tareas hoy, 0 mañana\n5 Tareas futuras. Tasks\n3 Exámenes futuros"),
         ),
       );
     }
@@ -51,12 +54,12 @@ class _DashboardPageState extends State<DashboardPage> {
                   ),
                 ).then((_) => setState(() {}))
               },
-          icon: Icon(Icons.book));
+          icon: Icon(Icons.add_box));
     }
 
     buildSubjectsAppbar() {
       return AppBar(
-        title: Text("Subjects"),
+        title: Text("Asignaturas"),
         actions: <Widget>[
           buildNewSubjectIconButton(),
         ],
@@ -72,7 +75,6 @@ class _DashboardPageState extends State<DashboardPage> {
                   MaterialPageRoute(builder: (context) => EditSubjectPage()))
               .then((_) => setState(() {}));
         },
-        
         title: Text(subject.name.toString()),
         subtitle: Text(
           '${subject.place} - ${subject.teacher}',
@@ -95,6 +97,89 @@ class _DashboardPageState extends State<DashboardPage> {
             child: buildSubjectsTile(subject),
           ),
         ],
+      );
+    }
+    
+
+    Drawer buildMyDrawer() {
+      return Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              child: Text('Timetable++'),
+            ),
+            Divider(
+              color: Colors.grey,
+            ),
+            ListTile(
+              leading: Icon(Icons.home),
+              title: Text('Principal'),
+              onTap: (){
+
+                /*Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DashboardPage(),
+                  ),
+                );*/
+                Navigator.of(context).pop();
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.calendar_today),
+              title: Text('Semanal'),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => WeekViewPage(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.school_outlined),
+              title: Text('Exámenes y Deberes'),
+              onTap: () {
+
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => EventsPage(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.flight),
+              title: Text('Vacaciones'),
+              onTap: () {
+
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => HolidaysPage(),
+                  ),
+                );
+              },
+            ),
+            Divider(color: Colors.grey,),
+            ListTile(
+              leading: Icon(Icons.settings),
+              title: Text('Opciones'),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SettingsPage(),
+                  ),
+                );
+              },
+            ),
+            
+          ],
+        ),
       );
     }
 
@@ -121,7 +206,7 @@ class _DashboardPageState extends State<DashboardPage> {
     }
 
     return Scaffold(
-
+      drawer: buildMyDrawer(),
       appBar: dashboardAppBar,
       body: Column(
         children: [

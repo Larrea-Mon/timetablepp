@@ -5,8 +5,12 @@ import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/events_controller.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Models/event.dart';
+import 'package:timetablepp/Pages/SettingsPages/settings_a_page.dart';
 import 'package:timetablepp/Pages/TimetablePages/Events/add_events_page.dart';
 import 'package:timetablepp/Pages/TimetablePages/Events/edit_events_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/Holidays/holidays_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/Weekview_and_Lessons/weekview_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/dashboard_page.dart';
 
 class EventsPage extends StatefulWidget {
   const EventsPage({super.key});
@@ -16,6 +20,86 @@ class EventsPage extends StatefulWidget {
 }
 
 class _EventsPageState extends State<EventsPage> {
+
+      Drawer _buildMyDrawer() {
+      return Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              child: Text('Timetable++'),
+            ),
+            Divider(
+              color: Colors.grey,
+            ),
+            ListTile(
+              leading: Icon(Icons.home),
+              title: Text('Principal'),
+              onTap: (){
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DashboardPage(),
+                  ),
+                );
+                //Navigator.of(context).pop();
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.calendar_today),
+              title: Text('Semanal'),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => WeekViewPage(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.school_outlined),
+              title: Text('Exámenes y Deberes'),
+              onTap: () {
+                /*Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => EventsPage(),
+                  ),
+                );*/
+                Navigator.of(context).pop();
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.flight),
+              title: Text('Vacaciones'),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => HolidaysPage(),
+                  ),
+                );
+              },
+            ),
+            Divider(color: Colors.grey,),
+            ListTile(
+              leading: Icon(Icons.settings),
+              title: Text('Opciones'),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SettingsPage(),
+                  ),
+                );
+              },
+            ),
+            
+          ],
+        ),
+      );
+    }
   int currentPageIndex = 0;
   AppBar _buildEventsAppBar() {
     return AppBar(
@@ -141,8 +225,8 @@ class _EventsPageState extends State<EventsPage> {
         selectedIndex: currentPageIndex,
         destinations: const <Widget>[
           NavigationDestination(
-              icon: Icon(Icons.school_outlined), label: 'Exams'),
-          NavigationDestination(icon: Icon(Icons.menu_book), label: 'Homework'),
+              icon: Icon(Icons.school_outlined), label: 'Exámenes'),
+          NavigationDestination(icon: Icon(Icons.menu_book), label: 'Deberes'),
         ],
       ),
       body: <Widget>[
@@ -155,6 +239,7 @@ class _EventsPageState extends State<EventsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: _buildMyDrawer(),
       appBar: _buildEventsAppBar(),
       body: _buildSwitcherScaffold(),
     );

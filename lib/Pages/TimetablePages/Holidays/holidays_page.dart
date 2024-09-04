@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/main_controller.dart';
+import 'package:timetablepp/Pages/SettingsPages/settings_a_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/Events/events_page.dart';
 import 'package:timetablepp/Pages/TimetablePages/Holidays/add_holiday_page.dart';
 import 'package:timetablepp/Pages/TimetablePages/Holidays/edit_holiday_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/Weekview_and_Lessons/weekview_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/dashboard_page.dart';
 
 import '../../../Models/holidayperiod.dart';
 
@@ -16,6 +20,87 @@ class HolidaysPage extends StatefulWidget {
 }
 
 class _HolidaysPageState extends State<HolidaysPage> {
+  Drawer buildMyDrawer() {
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          DrawerHeader(
+            child: Text('Timetable++'),
+          ),
+          Divider(
+            color: Colors.grey,
+          ),
+          ListTile(
+            leading: Icon(Icons.home),
+            title: Text('Principal'),
+            onTap: () {
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DashboardPage(),
+                  ),
+                );
+              //Navigator.of(context).pop();
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.calendar_today),
+            title: Text('Semanal'),
+            onTap: () {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => WeekViewPage(),
+                ),
+              );
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.school_outlined),
+            title: Text('Exámenes y Deberes'),
+            onTap: () {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => EventsPage(),
+                ),
+              );
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.flight),
+            title: Text('Vacaciones'),
+            onTap: () {
+              /*Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => HolidaysPage(),
+                ),
+              );*/
+              Navigator.of(context).pop();
+            },
+          ),
+          Divider(
+            color: Colors.grey,
+          ),
+          ListTile(
+            leading: Icon(Icons.settings),
+            title: Text('Opciones'),
+            onTap: () {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => SettingsPage(),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   //TODO rehacer esto para implementar DateTimeRange en vez de dos datetimepickers.
   Widget build(BuildContext context) {
@@ -40,6 +125,7 @@ class _HolidaysPageState extends State<HolidaysPage> {
 
     Scaffold myScaffold = Scaffold(
         appBar: buildHolidaysAppBar(),
+        drawer: buildMyDrawer(),
         body: Column(
           children: [
             TopListTile(),

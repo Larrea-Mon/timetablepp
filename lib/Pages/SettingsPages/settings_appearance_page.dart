@@ -38,7 +38,6 @@ class _SettingsAppearancePageState extends State<SettingsAppearancePage> {
             onTap: () => {settingsChangeThemeApp()},
           ),
           _WidgetThemeListTile(),
-
         ],
       ),
     );
@@ -130,6 +129,9 @@ class _WidgetThemeListTileState extends State<_WidgetThemeListTile> {
               children: [
                 SimpleDialogOption(
                   onPressed: () {
+                    Fluttertoast.showToast(
+                        msg:
+                            "The widget feature will be implemented in the future!");
                     Navigator.pop(context, 0);
                   },
                   child: Text('Tema Claro'),
@@ -137,6 +139,9 @@ class _WidgetThemeListTileState extends State<_WidgetThemeListTile> {
                 SimpleDialogOption(
                   child: Text('Tema Oscuro'),
                   onPressed: () {
+                    Fluttertoast.showToast(
+                        msg:
+                            "The widget feature will be implemented in the future!");
                     Navigator.pop(context, 1);
                   },
                 )
@@ -255,5 +260,3 @@ class _ActiveDaysListTileState extends State<_ActiveDaysListTile> {
     );
   }
 }
-
-

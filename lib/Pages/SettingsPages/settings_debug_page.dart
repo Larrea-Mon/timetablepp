@@ -48,7 +48,7 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   ListTile _buildRemoveHolidaysTile() {
     return ListTile(
       title: Text('Borra todas las vacaciones'),
-      //subtitle: Text('TODO Light'),
+      
       enabled: true,
       onTap: () {
         int i = DatabaseController().deleteHolidays();
@@ -63,7 +63,7 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   ListTile _buildAddSubjectsTile() {
     return ListTile(
       title: Text('Añade Asignaturas'),
-      //subtitle: Text('TODO Light'),
+      
       enabled: true,
       onTap: () {
         debugAddSubjects();
@@ -77,7 +77,6 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   ListTile _buildRemoveSubjectsTile() {
     return ListTile(
       title: Text('Borra todas las Asignaturas'),
-      //subtitle: Text('TODO Light'),
       enabled: true,
       onTap: () {
         int i = DatabaseController().deleteAllSubjects();
@@ -118,7 +117,7 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   ListTile _buildRemoveLessonsTile() {
     return ListTile(
       title: Text('Borra todas las Lessons'),
-      //subtitle: Text('TODO Light'),
+      
       enabled: true,
       onTap: () {
         int i = DatabaseController().deleteAllLessons();
@@ -170,7 +169,7 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   _buildRemoveEventsTile() {
     return ListTile(
       title: Text('Borra todas los Eventos'),
-      //subtitle: Text('TODO Light'),
+      
       enabled: true,
       onTap: () {
         int i = DatabaseController().removeAllEvents();

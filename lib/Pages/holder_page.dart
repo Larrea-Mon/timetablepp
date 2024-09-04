@@ -1,6 +1,5 @@
 // ignore_for_file: unused_import, prefer_const_literals_to_create_immutables, prefer_const_constructors
 
-import 'package:english_words/english_words.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'SettingsPages/settings_a_page.dart';
@@ -70,7 +69,7 @@ class _HolderPageState extends State<HolderPage> {
                     ),
                     NavigationRailDestination(
                       icon: Icon(Icons.school_outlined),
-                      label: Text('Exams'),
+                      label: Text('Exámenes'),
                     ),
                     NavigationRailDestination(
                       icon: Icon(Icons.airplane_ticket),

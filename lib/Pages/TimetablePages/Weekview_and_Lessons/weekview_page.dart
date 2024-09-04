@@ -9,8 +9,12 @@ import 'package:timetablepp/Control/weekview_controller.dart';
 import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Pages/SettingsPages/Timetable/settings_weekview_times_page.dart';
 import 'package:time_planner/time_planner.dart';
+import 'package:timetablepp/Pages/TimetablePages/Events/events_page.dart';
 import 'package:timetablepp/Pages/TimetablePages/Weekview_and_Lessons/add_lesson_page.dart';
 import 'package:timetablepp/Pages/TimetablePages/Weekview_and_Lessons/edit_lesson_page.dart';
+import 'package:timetablepp/Pages/SettingsPages/settings_a_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/Holidays/holidays_page.dart';
+import 'package:timetablepp/Pages/TimetablePages/dashboard_page.dart';
 
 
 class WeekViewPage extends StatefulWidget {
@@ -27,6 +31,85 @@ class _WeekViewPageState extends State<WeekViewPage> {
     customGrid = MyCustomGrid();
     super.initState();
   }
+      Drawer buildMyDrawer() {
+      return Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              child: Text('Timetable++'),
+            ),
+            Divider(
+              color: Colors.grey,
+            ),
+            ListTile(
+              leading: Icon(Icons.home),
+              title: Text('Principal'),
+              onTap: (){
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DashboardPage(),
+                  ),
+                );
+                
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.calendar_today),
+              title: Text('Semanal'),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => WeekViewPage(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.school_outlined),
+              title: Text('Exámenes y Deberes'),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => EventsPage(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.flight),
+              title: Text('Vacaciones'),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => HolidaysPage(),
+                  ),
+                );
+              },
+            ),
+            Divider(color: Colors.grey,),
+            ListTile(
+              leading: Icon(Icons.settings),
+              title: Text('Opciones'),
+              onTap: () {
+                //todoButton();
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SettingsPage(),
+                  ),
+                );
+              },
+            ),
+            
+          ],
+        ),
+      );
+    }
 
   IconButton buildSettingsIconButton() {
     return IconButton(
@@ -79,6 +162,7 @@ class _WeekViewPageState extends State<WeekViewPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: buildMyDrawer(),
       appBar: buildWeekViewAppBar(),
       body: customGrid,
     );

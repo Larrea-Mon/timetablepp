@@ -15,7 +15,6 @@ import 'package:timetablepp/Models/termperiod.dart';
 import 'dart:async';
 
 import 'package:path/path.dart';
-import 'package:sqflite/sqflite.dart';
 
 class SettingsController {
   SettingsController._privateConstructor();
