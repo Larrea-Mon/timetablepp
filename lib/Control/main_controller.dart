@@ -6,6 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 import 'package:timetablepp/Control/widget_controller.dart';
+import 'package:timetablepp/Models/event.dart';
 import 'package:timetablepp/Models/holidayperiod.dart';
 import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Models/settingsbatch.dart';
@@ -33,7 +34,7 @@ class MainController {
     end: null,
     name: '',
   );
-  
+
   Subject _currentSubject = Subject(
       name: 'New Subject',
       abv: '',
@@ -190,11 +191,55 @@ class MainController {
 
     return result;
   }
+  //COLORS
 
   void initAll() {
     SettingsController().initSettings();
     initColorsMap();
     WidgetController().initWidgetTheme();
+  }
+
+  String getUpcomingEventsText() {
+    List<Event> events =
+        DatabaseController().getAllEventsType(EventTypes.homework);
+    events = _trimEvents(events);
+    int tareas0 = 0;
+    int tareas1 = 0;
+    int tareas2 = 0;
+    int tareas3 = 0;
+    int examenes3 = 0;
+
+    for (var ev in events) {
+      if (ev.date.isBefore(DateTime.now())) {
+        tareas0++;
+      } else if (ev.date.day == DateTime.now().day) {
+        tareas1++;
+      } else if (ev.date.day == DateTime.now().day + 1) {
+        tareas2++;
+      } else {
+        tareas3++;
+      }
+    }
+    List<Event> exames = DatabaseController().getAllEventsType(EventTypes.exam);
+    exames = _trimEvents(exames);
+    for (var ex in exames) {
+      if(ex.date.isAfter(DateTime.now())){
+        examenes3++;
+      }
+    }
+
+
+    return "$tareas0 Tareas atrasadas\n$tareas1 Tareas hoy, $tareas2 mañana\n$tareas3 Tareas futuras.\n$examenes3 Exámenes futuros";
+  }
+
+  List<Event> _trimEvents(List<Event> events) {
+    List<Event> result = List.empty(growable: true);
+    for (var event in events) {
+      if (event.getStatus() == EventStatus.uncompleted) {
+        result.add(event);
+      }
+    }
+    return result;
   }
 }
 

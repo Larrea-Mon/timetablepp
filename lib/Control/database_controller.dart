@@ -92,6 +92,8 @@ class DatabaseController {
   }
 
   int deleteAllSubjects() {
+    _eventsBox.removeAll();
+    _lessonsBox.removeAll();
     return _subjectBox.removeAll();
   }
 

@@ -1,10 +1,13 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:timetablepp/Control/Notifications/notifications_controller.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 import 'package:timetablepp/Models/event.dart';
 import 'package:timetablepp/Models/holidayperiod.dart';
+import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Models/subject.dart';
 
 class SettingsDebugPage extends StatefulWidget {
@@ -18,17 +21,38 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   AppBar _buildDebugAppbar() {
     return AppBar(
       title: Text('Debug'),
-
-      /*actions: <Widget>[
-    PopupMenuButton(itemBuilder: itemBuilder)
-  ],*/
+      actions: <Widget>[
+        IconButton(
+          icon: Icon(Icons.info),
+          onPressed: () async {
+            _checkPendingNotificationRequests();
+          },
+        ),
+      ],
     );
+  }
+
+  Future<void> _checkPendingNotificationRequests() async {
+    final List<PendingNotificationRequest> pendingNotificationRequests =
+        await NotificationsController().getPendingNotificationRequests();
+    return showDialog<void>(
+        context: context,
+        builder: (BuildContext context) => AlertDialog(
+              content: Text(
+                  '${pendingNotificationRequests.length} notificaciones pendientes.'),
+              actions: <Widget>[
+                TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Text('Ok'))
+              ],
+            ));
   }
 
   ListTile _buildAddHolidaysTile() {
     return ListTile(
       title: Text('Añade Vacaciones'),
-
       enabled: true,
       onTap: () {
         debugAddHolidays();
@@ -48,7 +72,6 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   ListTile _buildRemoveHolidaysTile() {
     return ListTile(
       title: Text('Borra todas las vacaciones'),
-      
       enabled: true,
       onTap: () {
         int i = DatabaseController().deleteHolidays();
@@ -63,9 +86,9 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   ListTile _buildAddSubjectsTile() {
     return ListTile(
       title: Text('Añade Asignaturas'),
-      
       enabled: true,
       onTap: () {
+        DatabaseController().deleteAllSubjects();
         debugAddSubjects();
         Fluttertoast.showToast(
           msg: 'Añadidas Asignaturas',
@@ -117,7 +140,6 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   ListTile _buildRemoveLessonsTile() {
     return ListTile(
       title: Text('Borra todas las Lessons'),
-      
       enabled: true,
       onTap: () {
         int i = DatabaseController().deleteAllLessons();
@@ -169,7 +191,6 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
   _buildRemoveEventsTile() {
     return ListTile(
       title: Text('Borra todas los Eventos'),
-      
       enabled: true,
       onTap: () {
         int i = DatabaseController().removeAllEvents();
@@ -177,6 +198,18 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
         Fluttertoast.showToast(
           msg: 'Eliminadas $i eventos',
         );
+      },
+    );
+  }
+
+  _buildAddLessonsTile() {
+    return ListTile(
+      title: Text('Reiniciar Lessons'),
+      enabled: true,
+      onTap: () {
+        DatabaseController().deleteAllLessons();
+        debugAddLessons();
+        Fluttertoast.showToast(msg: 'Añadidas Lessons');
       },
     );
   }
@@ -221,6 +254,7 @@ class _SettingsDebugPageState extends State<SettingsDebugPage> {
           _buildAddSubjectsTile(),
           _buildRemoveSubjectsTile(),
           //lessons
+          _buildAddLessonsTile(),
           _buildRemoveLessonsTile(),
           _buildViewLessonsTile(),
           //events
@@ -270,26 +304,126 @@ void debugAddHolidays() {
 
 void debugAddSubjects() {
   Subject a = Subject(
-      name: 'Calculo I',
-      abv: 'CAL',
-      teacher: 'Profe 1',
-      place: "E301",
-      color: SubjectColors.river.name);
+      name: 'Reinforcement Learning',
+      abv: 'ReL',
+      teacher: 'Dr Juan Ignacio Vázquez',
+      place: "E110",
+      color: SubjectColors.sun.name);
   debugPrint(a.toString());
 
   DatabaseController().putSubject(a);
+  DatabaseController().putSubject(
+    Subject(
+        name: 'Robótica y automatización',
+        abv: 'ROBO',
+        teacher: 'Ignacio Fidalgo',
+        place: "Lab E019",
+        color: SubjectColors.grass.name),
+  );
+  DatabaseController().putSubject(
+    Subject(
+        name: 'Arquitectura tecnológica para Big Data',
+        abv: 'ATB',
+        teacher: 'Dr. Mikel Emaldi',
+        place: "E110",
+        color: SubjectColors.chocolate.name),
+  );
+  DatabaseController().putSubject(
+    Subject(
+        name: 'Computación Cloud',
+        abv: 'CC',
+        teacher: 'Dr. Diego López de Ipiña',
+        place: 'E110',
+        color: SubjectColors.pink.name),
+  );
+  DatabaseController().putSubject(
+    Subject(
+        name: 'Visión por Computador',
+        abv: 'Vis',
+        teacher: 'Dr. Iker Pastor',
+        place: 'E110',
+        color: SubjectColors.sky.name),
+  );
   DatabaseController().putSubject(Subject(
-      name: 'Estadistica ',
-      abv: 'STA',
-      teacher: 'Profe 2',
-      place: "E302",
-      color: SubjectColors.grass.name));
-  DatabaseController().putSubject(Subject(
-      name: 'Programacion I',
-      abv: 'PRO',
-      teacher: 'Profe 3',
-      place: "E126",
-      color: SubjectColors.forest.name));
+      name: 'Machine Learning',
+      abv: 'ML',
+      teacher: 'Dra. Jenny Fajardo',
+      place: 'E110',
+      color: SubjectColors.apple.name));
+}
+
+void debugAddLessons() {
+  List<Subject> subjects = DatabaseController().getAllSubjects();
+  for (var subject in subjects) {
+    _addByName(subject);
+  }
+}
+
+_addByName(Subject subj) {
+  switch (subj.name) {
+    case 'Reinforcement Learning':
+      Lesson les = Lesson(
+          day: 1, startHour: 15, startMinute: 0, endHour: 16, endMinute: 50);
+      Lesson les2 = Lesson(
+          day: 4, startHour: 17, startMinute: 0, endHour: 18, endMinute: 50);
+      les.subject.target = subj;
+      les2.subject.target = subj;
+      DatabaseController().putLesson(les);
+      DatabaseController().putLesson(les2);
+      break;
+    case 'Robótica y automatización':
+      Lesson les = Lesson(
+          day: 1, startHour: 17, startMinute: 0, endHour: 18, endMinute: 50);
+      Lesson les2 = Lesson(
+          day: 4, startHour: 19, startMinute: 10, endHour: 21, endMinute: 00);
+      les.subject.target = subj;
+      les2.subject.target = subj;
+      DatabaseController().putLesson(les);
+      DatabaseController().putLesson(les2);
+    case 'Arquitectura tecnológica para Big Data':
+      Lesson les = Lesson(
+          day: 1, startHour: 19, startMinute: 10, endHour: 21, endMinute: 00);
+      Lesson les2 = Lesson(
+          day: 3, startHour: 19, startMinute: 10, endHour: 21, endMinute: 00);
+      les.subject.target = subj;
+      les2.subject.target = subj;
+      DatabaseController().putLesson(les);
+      DatabaseController().putLesson(les2);
+    case 'Computación Cloud':
+      Lesson les = Lesson(
+          day: 2, startHour: 15, startMinute: 00, endHour: 16, endMinute: 00);
+      Lesson les2 = Lesson(
+          day: 3, startHour: 15, startMinute: 00, endHour: 16, endMinute: 00);
+      Lesson les3 = Lesson(
+          day: 5, startHour: 15, startMinute: 00, endHour: 16, endMinute: 50);
+      les.subject.target = subj;
+      les2.subject.target = subj;
+      les3.subject.target = subj;
+      DatabaseController().putLesson(les);
+      DatabaseController().putLesson(les2);
+      DatabaseController().putLesson(les3);
+
+    case 'Visión por Computador':
+      Lesson les = Lesson(
+          day: 2, startHour: 16, startMinute: 00, endHour: 17, endMinute: 50);
+      Lesson les2 = Lesson(
+          day: 4, startHour: 15, startMinute: 00, endHour: 16, endMinute: 50);
+      les.subject.target = subj;
+      les2.subject.target = subj;
+      DatabaseController().putLesson(les);
+      DatabaseController().putLesson(les2);
+    case 'Machine Learning':
+       Lesson les = Lesson(
+          day: 2, startHour: 18, startMinute: 00, endHour: 18, endMinute: 50);
+      Lesson les2 = Lesson(
+          day: 3, startHour: 16, startMinute: 00, endHour: 18, endMinute: 50);
+      les.subject.target = subj;
+      les2.subject.target = subj;
+      DatabaseController().putLesson(les);
+      DatabaseController().putLesson(les2);
+    default:
+      debugPrint('[DEBUG][ADDBYNAME]: DEFAULT: Subject Name is: ${subj.name}');
+  }
 }
 
 void debugAddEvents() {
@@ -301,7 +435,7 @@ void debugAddEvents() {
     status: false,
   );
   exam1.subject.target = DatabaseController().getAllSubjects().first;
-  
+
   Event exam2 = Event(
       name: 'Entrega Final',
       date: DateTime(2024, 09, 25),
@@ -312,15 +446,15 @@ void debugAddEvents() {
 
   DatabaseController().putEvent(exam1);
   DatabaseController().putEvent(exam2);
-  
+
   Event homework1 = Event(
     name: 'entrega de mates',
     date: DateTime(DateTime.april),
     notes: 'Notas 3',
-    type:  EventTypes.homework.name,
+    type: EventTypes.homework.name,
     status: false,
   );
+  homework1.subject.target = DatabaseController().getAllSubjects()[2];
 
   DatabaseController().putEvent(homework1);
-
 }

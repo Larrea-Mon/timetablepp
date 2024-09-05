@@ -37,8 +37,9 @@ class _DashboardPageState extends State<DashboardPage> {
         child: ListTile(
           isThreeLine: true,
           title: Text("Próximamente:"),
-          subtitle: Text(
-              "0 Tareas atrasadas\n 1 Tareas hoy, 0 mañana\n5 Tareas futuras. Tasks\n3 Exámenes futuros"),
+          subtitle: Text(MainController().getUpcomingEventsText()
+              //"0 Tareas atrasadas\n 1 Tareas hoy, 0 mañana\n5 Tareas futuras.\n3 Exámenes futuros",
+              ),
         ),
       );
     }

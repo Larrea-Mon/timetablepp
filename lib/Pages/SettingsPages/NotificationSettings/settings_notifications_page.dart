@@ -39,12 +39,12 @@ class _SettingsNotificationsPageState extends State<SettingsNotificationsPage> {
     return AppBar(
       title: Text('Notificaciones'),
       actions: [
-        IconButton(
+        /*IconButton(
           icon: Icon(Icons.info),
           onPressed: () async {
             _checkPendingNotificationRequests();
           },
-        ),
+        ),*/
       ],
     );
   }
