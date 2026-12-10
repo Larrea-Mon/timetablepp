@@ -26,7 +26,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(1, 4710587262116574695),
     name: 'AppSettings',
-    lastPropertyId: const obx_int.IdUid(17, 6741874425878006776),
+    lastPropertyId: const obx_int.IdUid(19, 3789917495412979426),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -96,18 +96,6 @@ final _entities = <obx_int.ModelEntity>[
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(12, 6944400122907588171),
-        name: 'homeworkReminderMinutesAfterClass',
-        type: 6,
-        flags: 0,
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(13, 8344287176776329978),
-        name: 'homeworkReminderFreeDayMinute',
-        type: 6,
-        flags: 0,
-      ),
-      obx_int.ModelProperty(
         id: const obx_int.IdUid(14, 2645877876611717693),
         name: 'homeworkReminderDaysBefore',
         type: 6,
@@ -128,6 +116,18 @@ final _entities = <obx_int.ModelEntity>[
       obx_int.ModelProperty(
         id: const obx_int.IdUid(17, 6741874425878006776),
         name: 'autoMuteEnabled',
+        type: 1,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(18, 7620134425696335551),
+        name: 'eventReminderMinute',
+        type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(19, 3789917495412979426),
+        name: 'notificationPermissionAsked',
         type: 1,
         flags: 0,
       ),
@@ -364,7 +364,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
     lastSequenceId: const obx_int.IdUid(0, 0),
     retiredEntityUids: const [],
     retiredIndexUids: const [],
-    retiredPropertyUids: const [],
+    retiredPropertyUids: const [6944400122907588171, 8344287176776329978],
     retiredRelationUids: const [],
     modelVersion: 5,
     modelVersionParserMinimum: 5,
@@ -382,7 +382,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
       objectToFB: (AppSettings object, fb.Builder fbb) {
         final themeIdOffset = fbb.writeString(object.themeId);
-        fbb.startTable(18);
+        fbb.startTable(20);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, themeIdOffset);
         fbb.addInt64(2, object.firstDayOfWeek);
@@ -394,12 +394,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
         fbb.addBool(8, object.lessonRemindersEnabled);
         fbb.addInt64(9, object.lessonReminderMinutesBefore);
         fbb.addBool(10, object.homeworkRemindersEnabled);
-        fbb.addInt64(11, object.homeworkReminderMinutesAfterClass);
-        fbb.addInt64(12, object.homeworkReminderFreeDayMinute);
         fbb.addInt64(13, object.homeworkReminderDaysBefore);
         fbb.addBool(14, object.examRemindersEnabled);
         fbb.addInt64(15, object.examReminderDaysBefore);
         fbb.addBool(16, object.autoMuteEnabled);
+        fbb.addInt64(17, object.eventReminderMinute);
+        fbb.addBool(18, object.notificationPermissionAsked);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -469,14 +469,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
             24,
             false,
           )
-          ..homeworkReminderMinutesAfterClass = const fb.Int64Reader()
-              .vTableGet(buffer, rootOffset, 26, 0)
-          ..homeworkReminderFreeDayMinute = const fb.Int64Reader().vTableGet(
-            buffer,
-            rootOffset,
-            28,
-            0,
-          )
           ..homeworkReminderDaysBefore = const fb.Int64Reader().vTableGet(
             buffer,
             rootOffset,
@@ -499,6 +491,18 @@ obx_int.ModelDefinition getObjectBoxModel() {
             buffer,
             rootOffset,
             36,
+            false,
+          )
+          ..eventReminderMinute = const fb.Int64Reader().vTableGet(
+            buffer,
+            rootOffset,
+            38,
+            0,
+          )
+          ..notificationPermissionAsked = const fb.BoolReader().vTableGet(
+            buffer,
+            rootOffset,
+            40,
             false,
           );
 
@@ -801,32 +805,33 @@ class AppSettings_ {
     _entities[0].properties[10],
   );
 
-  /// See [AppSettings.homeworkReminderMinutesAfterClass].
-  static final homeworkReminderMinutesAfterClass =
-      obx.QueryIntegerProperty<AppSettings>(_entities[0].properties[11]);
-
-  /// See [AppSettings.homeworkReminderFreeDayMinute].
-  static final homeworkReminderFreeDayMinute =
-      obx.QueryIntegerProperty<AppSettings>(_entities[0].properties[12]);
-
   /// See [AppSettings.homeworkReminderDaysBefore].
   static final homeworkReminderDaysBefore =
-      obx.QueryIntegerProperty<AppSettings>(_entities[0].properties[13]);
+      obx.QueryIntegerProperty<AppSettings>(_entities[0].properties[11]);
 
   /// See [AppSettings.examRemindersEnabled].
   static final examRemindersEnabled = obx.QueryBooleanProperty<AppSettings>(
-    _entities[0].properties[14],
+    _entities[0].properties[12],
   );
 
   /// See [AppSettings.examReminderDaysBefore].
   static final examReminderDaysBefore = obx.QueryIntegerProperty<AppSettings>(
-    _entities[0].properties[15],
+    _entities[0].properties[13],
   );
 
   /// See [AppSettings.autoMuteEnabled].
   static final autoMuteEnabled = obx.QueryBooleanProperty<AppSettings>(
-    _entities[0].properties[16],
+    _entities[0].properties[14],
   );
+
+  /// See [AppSettings.eventReminderMinute].
+  static final eventReminderMinute = obx.QueryIntegerProperty<AppSettings>(
+    _entities[0].properties[15],
+  );
+
+  /// See [AppSettings.notificationPermissionAsked].
+  static final notificationPermissionAsked =
+      obx.QueryBooleanProperty<AppSettings>(_entities[0].properties[16]);
 }
 
 /// [Event] entity fields to define ObjectBox queries.

@@ -35,15 +35,22 @@ class DebugPage extends ConsumerWidget {
           ),
           ListTile(
             title: const Text('Pending notifications'),
+            subtitle: const Text('Count, and the next reminder'),
             onTap: () async {
               final pending = await NotificationService.pendingRequests();
+              // Reminders are scheduled soonest first with ids 0, 1, 2...
+              pending.sort((a, b) => a.id.compareTo(b.id));
+              final String next = pending.isEmpty
+                  ? ''
+                  : '\nNext: ${pending.first.title}';
               if (context.mounted) {
-                showMessage(
-                  context,
-                  '${pending.length} pending notifications.',
-                );
+                showMessage(context, '${pending.length} pending.$next');
               }
             },
+          ),
+          ListTile(
+            title: const Text('Send test notification'),
+            onTap: NotificationService.showTest,
           ),
           ListTile(
             title: const Text('Load sample data'),

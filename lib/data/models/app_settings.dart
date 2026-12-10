@@ -31,19 +31,23 @@ class AppSettings {
   /// Turn on Do Not Disturb (alarms only) during lessons.
   bool autoMuteEnabled = false;
 
-  // --- Notifications (settings only; sending is not implemented yet) ---
+  // --- Reminders ---
   bool lessonRemindersEnabled = true;
   int lessonReminderMinutesBefore = 10;
 
-  bool homeworkRemindersEnabled = true;
-  int homeworkReminderMinutesAfterClass = 15;
-
-  /// Time of the reminder on days without lessons, as minutes since midnight.
-  int homeworkReminderFreeDayMinute = 10 * 60;
-  int homeworkReminderDaysBefore = 5;
-
   bool examRemindersEnabled = true;
   int examReminderDaysBefore = 7;
+
+  bool homeworkRemindersEnabled = true;
+  int homeworkReminderDaysBefore = 2;
+
+  /// Time of day exam and homework reminders are sent, as minutes since
+  /// midnight.
+  int eventReminderMinute = 18 * 60;
+
+  /// Whether the app has already asked for permission to post notifications,
+  /// so the system prompt is shown only once.
+  bool notificationPermissionAsked = false;
 
   bool isWeekdayActive(int weekday) =>
       activeWeekdaysMask & (1 << (weekday - 1)) != 0;

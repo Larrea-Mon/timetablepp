@@ -31,5 +31,21 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // Counterpart of lib/notifications/notification_service.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "timetablepp/system")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    // Once the user has denied the permission prompt twice,
+                    // Android won't show it again: send them here instead.
+                    "openNotificationSettings" -> {
+                        startActivity(
+                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
+                        )
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
     }
 }

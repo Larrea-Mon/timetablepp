@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -5,6 +7,7 @@ import 'automute/auto_mute_service.dart';
 import 'data/providers.dart';
 import 'data/timetable_repository.dart';
 import 'notifications/notification_service.dart';
+import 'notifications/reminder_sync.dart';
 import 'router.dart';
 import 'theme/app_themes.dart';
 
@@ -29,6 +32,9 @@ class TimetableApp extends ConsumerStatefulWidget {
 }
 
 class _TimetableAppState extends ConsumerState<TimetableApp> {
+  late final AppLifecycleListener _lifecycle;
+  Timer? _reminderDebounce;
+
   @override
   void initState() {
     super.initState();
@@ -39,6 +45,63 @@ class _TimetableAppState extends ConsumerState<TimetableApp> {
         syncAutoMute(ref.read(autoMuteServiceProvider), plan);
       }
     }, fireImmediately: true);
+
+    // Same for reminders. Rescheduling cancels and re-adds every reminder, so
+    // wait for a burst of changes (e.g. loading sample data) to settle.
+    ref.listenManual(reminderPlanProvider, (_, reminders) {
+      if (reminders == null) return;
+      _reminderDebounce?.cancel();
+      _reminderDebounce = Timer(
+        const Duration(milliseconds: 500),
+        () => NotificationService.schedule(reminders),
+      );
+    }, fireImmediately: true);
+
+    // Recompute both when the app comes back to the foreground: this moves
+    // their time horizons forward and picks up exact-alarm access the user
+    // may have just granted in system settings.
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        ref.invalidate(autoMutePlanProvider);
+        ref.invalidate(reminderPlanProvider);
+      },
+    );
+
+    NotificationService.onTap = _openRoute;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final String? launchRoute = NotificationService.launchRoute;
+      if (launchRoute != null) {
+        NotificationService.launchRoute = null;
+        _openRoute(launchRoute);
+      }
+      _askForNotificationPermissionOnce();
+    });
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    _reminderDebounce?.cancel();
+    NotificationService.onTap = null;
+    super.dispose();
+  }
+
+  /// Opens the screen a tapped notification points to.
+  void _openRoute(String route) {
+    // Top-level sections are switched to; detail pages open on top.
+    if (route == Routes.week) {
+      router.go(route);
+    } else {
+      router.push(route);
+    }
+  }
+
+  Future<void> _askForNotificationPermissionOnce() async {
+    if (ref.read(settingsProvider).notificationPermissionAsked) return;
+    ref
+        .read(settingsProvider.notifier)
+        .edit((settings) => settings.notificationPermissionAsked = true);
+    await NotificationService.requestPermission();
   }
 
   @override

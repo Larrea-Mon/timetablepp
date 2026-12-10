@@ -19,31 +19,10 @@ import 'features/shell/app_drawer.dart';
 import 'features/subjects/subject_form_page.dart';
 import 'features/timetable/lesson_form_page.dart';
 import 'features/timetable/week_view_page.dart';
+import 'routes.dart';
 
-/// Route paths, so screens never hard-code URLs.
-abstract final class Routes {
-  static const dashboard = '/';
-  static const week = '/week';
-  static const events = '/events';
-  static const holidays = '/holidays';
-  static const settings = '/settings';
-
-  static const newSubject = '/subjects/new';
-  static String subject(int id) => '/subjects/$id';
-  static const newLesson = '/week/lessons/new';
-  static String lesson(int id) => '/week/lessons/$id';
-  static String newEvent(EventType type) => '/events/new?type=${type.name}';
-  static String event(int id) => '/events/$id';
-  static const newHoliday = '/holidays/new';
-  static String holiday(int id) => '/holidays/$id';
-
-  static const appearanceSettings = '/settings/appearance';
-  static const notificationSettings = '/settings/notifications';
-  static const timetableSettings = '/settings/timetable';
-  static const privacy = '/settings/privacy';
-  static const automute = '/settings/automute';
-  static const debug = '/settings/debug';
-}
+// Screens import this file for [Routes]; keep that working.
+export 'routes.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
