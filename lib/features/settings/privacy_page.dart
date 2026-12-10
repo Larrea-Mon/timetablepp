@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../shared/widgets.dart';
 
+/// The privacy policy, shown in full, plus a contact link.
 class PrivacyPage extends StatelessWidget {
   const PrivacyPage({super.key});
 
@@ -10,37 +11,43 @@ class PrivacyPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final TextTheme text = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Privacy')),
       body: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
         children: [
-          ListTile(
-            title: const Text('Privacy policy'),
-            subtitle: const Text('Read the privacy policy'),
-            onTap: () => showDialog<void>(
-              context: context,
-              builder: (context) => AlertDialog(
-                title: const Text('Privacy policy'),
-                content: const SingleChildScrollView(child: Text(_policy)),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('OK'),
-                  ),
-                ],
-              ),
+          Text('Privacy policy', style: text.headlineSmall),
+          const SizedBox(height: 4),
+          Text(
+            'Last updated: $_lastUpdated',
+            style: text.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
-          ListTile(
-            title: const Text('Contact me'),
-            subtitle: const Text(
-              'If you have any feedback or questions, send me a message.',
+          const SizedBox(height: 16),
+          Text(_summary, style: text.titleMedium),
+          for (final (heading, body) in _sections) ...[
+            const SizedBox(height: 20),
+            Text(heading, style: text.titleSmall),
+            const SizedBox(height: 4),
+            Text(body, style: text.bodyMedium),
+          ],
+          const SizedBox(height: 24),
+          Card.outlined(
+            child: ListTile(
+              leading: const Icon(Icons.mail_outline),
+              title: const Text('Contact me'),
+              subtitle: const Text(
+                'Questions or feedback? Message me on GitHub.',
+              ),
+              trailing: const Icon(Icons.open_in_new),
+              onTap: () async {
+                if (!await launchUrl(_contactUrl) && context.mounted) {
+                  showMessage(context, 'Couldn\'t open the link.');
+                }
+              },
             ),
-            onTap: () async {
-              if (!await launchUrl(_contactUrl) && context.mounted) {
-                showMessage(context, 'Couldn\'t open the link.');
-              }
-            },
           ),
         ],
       ),
@@ -48,11 +55,55 @@ class PrivacyPage extends StatelessWidget {
   }
 }
 
-// TODO(section 5): this is a generic website template (cookies, e-mails,
-// orders) and does not describe this offline app. Rewrite before publishing.
-const String _policy =
-    'La presente Política de Privacidad establece los términos en que Timetable++ usa y protege la información que es proporcionada por sus usuarios al momento de utilizar su sitio web. Esta compañía está comprometida con la seguridad de los datos de sus usuarios. Cuando le pedimos llenar los campos de información personal con la cual usted pueda ser identificado, lo hacemos asegurando que sólo se empleará de acuerdo con los términos de este documento. Sin embargo esta Política de Privacidad puede cambiar con el tiempo o ser actualizada por lo que le recomendamos y enfatizamos revisar continuamente esta página para asegurarse que está de acuerdo con dichos cambios.'
-    '\nNuestro sitio web podrá recoger información personal por ejemplo: Nombre,  información de contacto como  su dirección de correo electrónica e información demográfica. Así mismo cuando sea necesario podrá ser requerida información específica para procesar algún pedido o realizar una entrega o facturación.'
-    '\nNuestro sitio web emplea la información con el fin de proporcionar el mejor servicio posible, particularmente para mantener un registro de usuarios, de pedidos en caso que aplique, y mejorar nuestros productos y servicios.  Es posible que sean enviados correos electrónicos periódicamente a través de nuestro sitio con ofertas especiales, nuevos productos y otra información publicitaria que consideremos relevante para usted o que pueda brindarle algún beneficio, estos correos electrónicos serán enviados a la dirección que usted proporcione y podrán ser cancelados en cualquier momento.'
-    '\nTimetable++ está altamente comprometido para cumplir con el compromiso de mantener su información segura. Usamos los sistemas más avanzados y los actualizamos constantemente para asegurarnos que no exista ningún acceso no autorizado.'
-    '\nUna cookie se refiere a un fichero que es enviado con la finalidad de solicitar permiso para almacenarse en su ordenador, al aceptar dicho fichero se crea y la cookie sirve entonces para tener información respecto al tráfico web, y también facilita las futuras visitas a una web recurrente. Otra función que tienen las cookies es que con ellas las web pueden reconocerte individualmente y por tanto brindarte el mejor servicio personalizado de su web. Nuestro sitio web emplea las cookies para poder identificar las páginas que son visitadas y su frecuencia. Esta información es empleada únicamente para análisis estadístico y después la información se elimina de forma permanente. Usted puede eliminar las cookies en cualquier momento desde su ordenador. Sin embargo las cookies ayudan a proporcionar un mejor servicio de los sitios web, estás no dan acceso a información de su ordenador ni de usted, a menos de que usted así lo quiera y la proporcione directamente noticias. Usted puede aceptar o negar el uso de cookies, sin embargo la mayoría de navegadores aceptan cookies automáticamente pues sirve para tener un mejor servicio web. También usted puede cambiar la configuración de su ordenador para declinar las cookies. Si se declinan es posible que no pueda utilizar algunos de nuestros servicios.';
+// The same policy is published in PRIVACY.md at the repository root (the
+// public link for the Play Store). Keep both in sync, and update the date
+// whenever the text changes.
+// The app name with word joiners (U+2060) between the plus signs, so a line
+// is never broken inside it ("Timetable+" / "+").
+const String _app = 'Timetable\u2060+\u2060+';
+
+const String _lastUpdated = '10 December 2026';
+
+const String _summary =
+    '$_app does not collect, send or share any of your data. '
+    'Everything you enter stays on your device.';
+
+const List<(String, String)> _sections = [
+  (
+    'What the app stores',
+    'The subjects, lessons, exams, homework, holidays and settings you enter '
+        'are saved only on your device, in storage private to the app. '
+        '$_app has no accounts, no analytics, no ads and no internet '
+        'connection, so this information never leaves your phone through the '
+        'app.',
+  ),
+  (
+    'Permissions',
+    'The app asks to send notifications, set exact alarms, vibrate and run '
+        'after your phone restarts. These are used only to deliver reminders '
+        'for your lessons, homework and exams on time. None of them are used '
+        'to collect information.',
+  ),
+  (
+    'Device backups',
+    'If Android\'s device backup is turned on, Android may include the app\'s '
+        'data in your phone\'s backup, which Google stores in your account. '
+        'This is handled by Android under your Google account settings; '
+        '$_app never sees or sends that backup.',
+  ),
+  (
+    'Deleting your data',
+    'You can delete all of your data at any time by uninstalling the app, or '
+        'from Android Settings › Apps › $_app › Storage › Clear storage.',
+  ),
+  (
+    'Links to other sites',
+    'The "Contact me" button opens GitHub in your browser. GitHub\'s own '
+        'privacy policy applies there.',
+  ),
+  (
+    'Changes to this policy',
+    'If this policy changes, the new version will be shown here with a new '
+        '"Last updated" date.',
+  ),
+];

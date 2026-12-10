@@ -60,4 +60,17 @@ void main() {
       }
     });
   });
+
+  group('relativeDay', () {
+    final now = DateTime(2026, 3, 10, 18);
+    test('names nearby days', () {
+      expect(relativeDay(DateTime(2026, 3, 10), now), 'Today');
+      expect(relativeDay(DateTime(2026, 3, 11), now), 'Tomorrow');
+      expect(relativeDay(DateTime(2026, 3, 9), now), 'Yesterday');
+    });
+    test('counts days further away', () {
+      expect(relativeDay(DateTime(2026, 3, 15), now), 'In 5 days');
+      expect(relativeDay(DateTime(2026, 3, 7), now), '3 days ago');
+    });
+  });
 }

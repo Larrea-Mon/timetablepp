@@ -54,3 +54,16 @@ String formatMinutes(int minutes) {
   final String mins = (minutes % 60).toString().padLeft(2, '0');
   return '$hours:$mins';
 }
+
+/// Describes how far [date] is from [now] in words, e.g. "Today",
+/// "Tomorrow", "In 3 days" or "2 days ago".
+String relativeDay(DateTime date, DateTime now) {
+  final int days = daysFromToday(date, now);
+  return switch (days) {
+    0 => 'Today',
+    1 => 'Tomorrow',
+    -1 => 'Yesterday',
+    > 1 => 'In $days days',
+    _ => '${-days} days ago',
+  };
+}

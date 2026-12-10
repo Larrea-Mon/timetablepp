@@ -94,24 +94,21 @@ class _SubjectFormPageState extends ConsumerState<SubjectFormPage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: _color.color,
+        foregroundColor: _color.onColor,
         title: Text(_isEditing ? _existing!.name : 'New subject'),
         actions: [
           if (_isEditing)
             IconButton(
               tooltip: 'Delete',
-              icon: const Icon(Icons.delete),
+              icon: const Icon(Icons.delete_outline),
               onPressed: _delete,
             ),
           IconButton(
             tooltip: 'Help',
-            icon: const Icon(Icons.info),
+            icon: const Icon(Icons.help_outline),
             onPressed: _showHelp,
           ),
-          IconButton(
-            tooltip: 'Save',
-            icon: Icon(_isEditing ? Icons.save_as : Icons.save),
-            onPressed: _save,
-          ),
+          SaveAction(onPressed: _save),
         ],
       ),
       body: Form(
@@ -121,7 +118,10 @@ class _SubjectFormPageState extends ConsumerState<SubjectFormPage> {
           children: [
             TextFormField(
               controller: _name,
-              decoration: const InputDecoration(labelText: 'Name'),
+              decoration: const InputDecoration(
+                labelText: 'Name *',
+                icon: Icon(Icons.label_outline),
+              ),
               textCapitalization: TextCapitalization.sentences,
               validator: (value) => (value ?? '').trim().isEmpty
                   ? 'Give the subject a name.'
@@ -129,7 +129,11 @@ class _SubjectFormPageState extends ConsumerState<SubjectFormPage> {
             ),
             TextFormField(
               controller: _abbreviation,
-              decoration: const InputDecoration(labelText: 'Abbreviation'),
+              decoration: const InputDecoration(
+                labelText: 'Abbreviation',
+                helperText: 'Shown in the weekly view',
+                icon: Icon(Icons.short_text),
+              ),
               // The week view cells are narrow.
               maxLength: 4,
             ),
@@ -144,13 +148,14 @@ class _SubjectFormPageState extends ConsumerState<SubjectFormPage> {
               controller: _place,
               decoration: const InputDecoration(
                 labelText: 'Room',
-                icon: Icon(Icons.place),
+                icon: Icon(Icons.place_outlined),
               ),
             ),
             const SizedBox(height: 12),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Subject colour'),
+              leading: const Icon(Icons.palette_outlined),
+              title: const Text('Colour'),
               trailing: CircleAvatar(backgroundColor: _color.color),
               onTap: () async {
                 final picked = await pickSubjectColor(context, _color);

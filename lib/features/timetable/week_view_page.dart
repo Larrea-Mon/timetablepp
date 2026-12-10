@@ -8,6 +8,7 @@ import '../../data/models/app_settings.dart';
 import '../../data/models/lesson.dart';
 import '../../data/providers.dart';
 import '../../router.dart';
+import '../../shared/widgets.dart';
 import '../shell/app_drawer.dart';
 
 class WeekViewPage extends ConsumerWidget {
@@ -31,19 +32,23 @@ class WeekViewPage extends ConsumerWidget {
         actions: [
           IconButton(
             tooltip: 'Timetable settings',
-            icon: const Icon(Icons.settings),
+            icon: const Icon(Icons.tune),
             onPressed: () => context.push(Routes.timetableSettings),
-          ),
-          IconButton(
-            tooltip: 'New lesson',
-            icon: const Icon(Icons.add_box),
-            onPressed: () => context.push(Routes.newLesson),
           ),
         ],
       ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'week-fab',
+        tooltip: 'New lesson',
+        onPressed: () => context.push(Routes.newLesson),
+        child: const Icon(Icons.add),
+      ),
       body: days.isEmpty
           ? const Center(
-              child: Text('No active days. Turn some on in the settings.'),
+              child: EmptyState(
+                icon: Icons.event_busy,
+                message: 'No active days.\nTurn some on in the settings.',
+              ),
             )
           : TimePlanner(
               // TimePlanner only reads its hours and columns once, so recreate
@@ -59,7 +64,10 @@ class WeekViewPage extends ConsumerWidget {
               use24HourFormat: true,
               headers: [
                 for (final day in days)
-                  TimePlannerTitle(title: weekdayName(day)),
+                  TimePlannerTitle(
+                    title: weekdayName(day).substring(0, 3),
+                    titleStyle: Theme.of(context).textTheme.titleSmall,
+                  ),
               ],
               tasks: [
                 for (final lesson in lessons)
@@ -68,6 +76,9 @@ class WeekViewPage extends ConsumerWidget {
                     _buildTask(context, lesson, days.indexOf(lesson.weekday)),
               ],
               style: TimePlannerStyle(
+                // time_planner reads colours from the old Material theme, so
+                // pass the app theme's colours in explicitly.
+                dividerColor: Theme.of(context).colorScheme.outlineVariant,
                 showScrollBar: true,
                 cellWidth: 65,
                 cellHeight: 65,
@@ -92,18 +103,28 @@ class WeekViewPage extends ConsumerWidget {
         minutes: lesson.startMinute % 60,
       ),
       onTap: () => context.push(Routes.lesson(lesson.id)),
-      child: ListTile(
-        contentPadding: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-        isThreeLine: true,
-        title: Text(
-          subject?.abbreviation ?? '',
-          maxLines: 1,
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        // A single clipped Text, so short lessons cut the text off at the cell
+        // edge instead of overflowing. time_planner is built on the old
+        // Material library and doesn't see the app theme, so the colour is set
+        // explicitly.
+        child: Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(
+                text: subject?.abbreviation ?? '',
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              if (subject != null && subject.place.isNotEmpty)
+                TextSpan(text: '\n${subject.place}'),
+            ],
+          ),
+          style: TextStyle(color: subject?.color.onColor, fontSize: 12),
           overflow: TextOverflow.clip,
-        ),
-        subtitle: Text(
-          subject?.place ?? '',
-          maxLines: 1,
-          overflow: TextOverflow.fade,
         ),
       ),
     );

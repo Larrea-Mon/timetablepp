@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/dates.dart';
 import '../../data/models/holiday.dart';
 import '../../data/providers.dart';
 import '../../shared/widgets.dart';
@@ -38,14 +37,8 @@ class _HolidayFormPageState extends ConsumerState<HolidayFormPage> {
     if (!_formKey.currentState!.validate()) return;
     final DateTime? start = _start;
     final DateTime? end = _end;
-    if (start == null || end == null) {
-      showMessage(context, 'A holiday needs a start and an end date.');
-      return;
-    }
-    if (start.isAfter(end)) {
-      showMessage(context, 'The start date must be before the end date.');
-      return;
-    }
+    // Both are checked by their form fields' validators.
+    if (start == null || end == null) return;
     final Holiday holiday =
         _existing ?? Holiday(name: '', start: start, end: end);
     holiday
@@ -96,19 +89,15 @@ class _HolidayFormPageState extends ConsumerState<HolidayFormPage> {
           if (_isEditing)
             IconButton(
               tooltip: 'Delete',
-              icon: const Icon(Icons.delete),
+              icon: const Icon(Icons.delete_outline),
               onPressed: _delete,
             ),
           IconButton(
             tooltip: 'Help',
-            icon: const Icon(Icons.info),
+            icon: const Icon(Icons.help_outline),
             onPressed: _showHelp,
           ),
-          IconButton(
-            tooltip: 'Save',
-            icon: Icon(_isEditing ? Icons.save_as : Icons.save),
-            onPressed: _save,
-          ),
+          SaveAction(onPressed: _save),
         ],
       ),
       body: Form(
@@ -119,8 +108,8 @@ class _HolidayFormPageState extends ConsumerState<HolidayFormPage> {
             TextFormField(
               controller: _name,
               decoration: const InputDecoration(
-                labelText: 'Holiday name',
-                icon: Icon(Icons.sort),
+                labelText: 'Name *',
+                icon: Icon(Icons.label_outline),
               ),
               textCapitalization: TextCapitalization.sentences,
               validator: (value) => (value ?? '').trim().isEmpty
@@ -128,23 +117,28 @@ class _HolidayFormPageState extends ConsumerState<HolidayFormPage> {
                   : null,
             ),
             const SizedBox(height: 12),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.calendar_today),
-              title: Text(_start == null ? 'Start' : formatDate(_start)),
-              onTap: () async {
-                final picked = await pickDate(context, initial: _start);
-                if (picked != null) setState(() => _start = picked);
-              },
+            DateFormField(
+              label: 'First day *',
+              icon: const Icon(Icons.event),
+              initialValue: _start,
+              onChanged: (date) => _start = date,
+              validator: (date) => date == null ? 'Pick a date.' : null,
             ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.calendar_month_outlined),
-              title: Text(_end == null ? 'End' : formatDate(_end)),
-              onTap: () async {
-                // Default to the start date so short holidays need fewer taps.
-                final picked = await pickDate(context, initial: _end ?? _start);
-                if (picked != null) setState(() => _end = picked);
+            const SizedBox(height: 12),
+            DateFormField(
+              label: 'Last day *',
+              icon: const Icon(Icons.event_available),
+              initialValue: _end,
+              // Open on the first day so short holidays need fewer taps.
+              pickerFallback: () => _start,
+              onChanged: (date) => _end = date,
+              validator: (date) {
+                if (date == null) return 'Pick a date.';
+                final DateTime? start = _start;
+                if (start != null && date.isBefore(start)) {
+                  return 'Can\'t be before the first day.';
+                }
+                return null;
               },
             ),
           ],

@@ -9,7 +9,7 @@ class AppSettings {
   int id = 0;
 
   // --- General ---
-  String themeId = 'winter';
+  String themeId = 'system';
 
   // --- Timetable ---
   /// 1 = Monday ... 7 = Sunday.

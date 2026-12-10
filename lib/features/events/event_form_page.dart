@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/dates.dart';
 import '../../data/models/event.dart';
 import '../../data/models/subject.dart';
 import '../../data/providers.dart';
@@ -49,14 +48,8 @@ class _EventFormPageState extends ConsumerState<EventFormPage> {
     if (!_formKey.currentState!.validate()) return;
     final DateTime? date = _date;
     final Subject? subject = _subject;
-    if (date == null) {
-      showMessage(context, 'Pick a date for the event.');
-      return;
-    }
-    if (subject == null) {
-      showMessage(context, 'Every event needs a subject.');
-      return;
-    }
+    // Both are checked by their form fields' validators.
+    if (date == null || subject == null) return;
     final Event event = _existing ?? Event(name: '', date: date);
     event
       ..name = _name.text.trim()
@@ -108,19 +101,15 @@ class _EventFormPageState extends ConsumerState<EventFormPage> {
           if (_isEditing)
             IconButton(
               tooltip: 'Delete',
-              icon: const Icon(Icons.delete),
+              icon: const Icon(Icons.delete_outline),
               onPressed: _delete,
             ),
           IconButton(
             tooltip: 'Help',
-            icon: const Icon(Icons.info),
+            icon: const Icon(Icons.help_outline),
             onPressed: _showHelp,
           ),
-          IconButton(
-            tooltip: 'Save',
-            icon: Icon(_isEditing ? Icons.save_as : Icons.save),
-            onPressed: _save,
-          ),
+          SaveAction(onPressed: _save),
         ],
       ),
       body: Form(
@@ -149,8 +138,8 @@ class _EventFormPageState extends ConsumerState<EventFormPage> {
             TextFormField(
               controller: _name,
               decoration: const InputDecoration(
-                labelText: 'Event name',
-                icon: Icon(Icons.sort),
+                labelText: 'Name *',
+                icon: Icon(Icons.label_outline),
               ),
               textCapitalization: TextCapitalization.sentences,
               validator: (value) => (value ?? '').trim().isEmpty
@@ -161,22 +150,20 @@ class _EventFormPageState extends ConsumerState<EventFormPage> {
               controller: _notes,
               decoration: const InputDecoration(
                 labelText: 'Notes',
-                icon: Icon(Icons.info),
+                icon: Icon(Icons.notes),
               ),
               textCapitalization: TextCapitalization.sentences,
               maxLines: null,
             ),
             const SizedBox(height: 12),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.calendar_today),
-              title: Text(_date == null ? 'Event date' : formatDate(_date)),
-              onTap: () async {
-                final picked = await pickDate(context, initial: _date);
-                if (picked != null) setState(() => _date = picked);
-              },
+            DateFormField(
+              label: _type == EventType.exam ? 'Exam date *' : 'Due date *',
+              icon: const Icon(Icons.event),
+              initialValue: _date,
+              onChanged: (date) => _date = date,
+              validator: (date) => date == null ? 'Pick a date.' : null,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
             SubjectDropdown(
               initialSubjectId: _subject?.id,
               onSelected: (subject) => _subject = subject,

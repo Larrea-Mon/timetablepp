@@ -45,11 +45,4 @@ class UpcomingSummary {
   final int homeworkTomorrow;
   final int laterHomework;
   final int upcomingExams;
-
-  @override
-  String toString() =>
-      'Overdue homework: $overdueHomework\n'
-      'Homework due today: $homeworkToday, tomorrow: $homeworkTomorrow\n'
-      'Homework due later: $laterHomework\n'
-      'Upcoming exams: $upcomingExams';
 }

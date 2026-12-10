@@ -21,6 +21,15 @@ enum SubjectColor {
   const SubjectColor(this.color);
 
   final Color color;
+
+  /// Black or white, whichever is more readable on top of [color]. Uses the
+  /// same threshold as Flutter's `ThemeData.estimateBrightnessForColor`.
+  Color get onColor {
+    final double l = color.computeLuminance();
+    return (l + 0.05) * (l + 0.05) > 0.15
+        ? const Color(0xFF000000)
+        : const Color(0xFFFFFFFF);
+  }
 }
 
 @Entity()

@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/dates.dart';
 import '../data/models/subject.dart';
 import '../data/providers.dart';
 
@@ -119,8 +120,31 @@ class _NumberDialogState extends State<_NumberDialog> {
   }
 }
 
-/// Dropdown listing every subject. [onSelected] receives `null` when the
-/// selection is cleared, so callers must not assume a subject was picked.
+/// The "Save" action of a form page's app bar. Uses the app bar's foreground
+/// colour so it stays readable on coloured app bars.
+class SaveAction extends StatelessWidget {
+  const SaveAction({super.key, required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: TextButton(
+        style: TextButton.styleFrom(
+          foregroundColor: IconTheme.of(context).color,
+          textStyle: Theme.of(context).textTheme.titleMedium,
+        ),
+        onPressed: onPressed,
+        child: const Text('Save'),
+      ),
+    );
+  }
+}
+
+/// Form field listing every subject. Shows an error under the field when no
+/// subject is picked. [onSelected] receives `null` when nothing matches.
 class SubjectDropdown extends ConsumerWidget {
   const SubjectDropdown({
     super.key,
@@ -135,9 +159,10 @@ class SubjectDropdown extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final List<Subject> subjects =
         ref.watch(subjectsProvider).value ?? const [];
-    return DropdownMenu<int>(
+    return DropdownMenuFormField<int>(
       label: const Text('Subject'),
       initialSelection: initialSubjectId,
+      validator: (id) => id == null ? 'Pick a subject.' : null,
       // Selecting from the list only: free text would not map to a subject.
       requestFocusOnTap: false,
       // Fill the available width instead of sizing to the longest name, which
@@ -183,7 +208,7 @@ Future<SubjectColor?> pickSubjectColor(
                 radius: 22,
                 backgroundColor: option.color,
                 child: option == current
-                    ? const Icon(Icons.check, color: Colors.white)
+                    ? Icon(Icons.check, color: option.onColor)
                     : null,
               ),
             ),
@@ -191,4 +216,118 @@ Future<SubjectColor?> pickSubjectColor(
       ),
     ),
   );
+}
+
+/// A read-only form field that opens a date picker when tapped.
+class DateFormField extends FormField<DateTime> {
+  DateFormField({
+    super.key,
+    required String label,
+    required ValueChanged<DateTime> onChanged,
+    super.initialValue,
+    super.validator,
+    Widget? icon,
+
+    /// Date the picker opens on while the field is still empty.
+    DateTime? Function()? pickerFallback,
+  }) : super(
+         builder: (field) {
+           Future<void> pick() async {
+             final DateTime? picked = await pickDate(
+               field.context,
+               initial: field.value ?? pickerFallback?.call(),
+             );
+             if (picked == null) return;
+             field.didChange(picked);
+             onChanged(picked);
+           }
+
+           return InkWell(
+             onTap: pick,
+             child: InputDecorator(
+               isEmpty: field.value == null,
+               decoration: InputDecoration(
+                 labelText: label,
+                 icon: icon,
+                 suffixIcon: const Icon(Icons.calendar_today),
+                 errorText: field.errorText,
+               ),
+               child: Text(field.value == null ? '' : formatDate(field.value)),
+             ),
+           );
+         },
+       );
+}
+
+/// Small coloured title above a group of items, as in Material 3 lists.
+class SectionHeader extends StatelessWidget {
+  const SectionHeader(this.title, {super.key});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.titleSmall
+            ?.copyWith(color: Theme.of(context).colorScheme.primary),
+      ),
+    );
+  }
+}
+
+/// Large icon and message shown in place of an empty list.
+class EmptyState extends StatelessWidget {
+  const EmptyState({super.key, required this.icon, required this.message});
+
+  final IconData icon;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color color = Theme.of(context).colorScheme.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 56, color: color),
+          const SizedBox(height: 16),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge
+                ?.copyWith(color: color),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Circle in the subject's colour showing its abbreviation.
+class SubjectAvatar extends StatelessWidget {
+  const SubjectAvatar({super.key, required this.subject});
+
+  final Subject? subject;
+
+  @override
+  Widget build(BuildContext context) {
+    final Subject? subject = this.subject;
+    if (subject == null) {
+      return const CircleAvatar(child: Icon(Icons.help_outline));
+    }
+    final String text = subject.abbreviation.isNotEmpty
+        ? subject.abbreviation
+        : subject.name.characters.first.toUpperCase();
+    return CircleAvatar(
+      backgroundColor: subject.color.color,
+      foregroundColor: subject.color.onColor,
+      child: FittedBox(
+        child: Padding(padding: const EdgeInsets.all(4), child: Text(text)),
+      ),
+    );
+  }
 }

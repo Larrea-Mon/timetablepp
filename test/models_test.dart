@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timetablepp/data/models/app_settings.dart';
 import 'package:timetablepp/data/models/event.dart';
@@ -75,6 +77,17 @@ void main() {
         exam(DateTime(2026, 4, 1)),
       ], now);
       expect(summary.upcomingExams, 2);
+    });
+  });
+
+  group('SubjectColor.onColor', () {
+    test('uses black on light colours and white on dark ones', () {
+      const black = Color(0xFF000000);
+      const white = Color(0xFFFFFFFF);
+      expect(SubjectColor.grass.onColor, black);
+      expect(SubjectColor.sun.onColor, black);
+      expect(SubjectColor.wood.onColor, white);
+      expect(SubjectColor.river.onColor, white);
     });
   });
 }

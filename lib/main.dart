@@ -28,9 +28,12 @@ class TimetableApp extends ConsumerWidget {
     final String themeId = ref.watch(
       settingsProvider.select((settings) => settings.themeId),
     );
+    final AppTheme theme = appThemeById(themeId);
     return MaterialApp.router(
       title: 'Timetable++',
-      theme: appThemeById(themeId).data,
+      theme: theme.light,
+      darkTheme: theme.dark,
+      themeMode: theme.mode,
       routerConfig: router,
     );
   }
