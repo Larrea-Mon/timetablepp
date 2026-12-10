@@ -26,7 +26,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(1, 4710587262116574695),
     name: 'AppSettings',
-    lastPropertyId: const obx_int.IdUid(16, 8797592265166134812),
+    lastPropertyId: const obx_int.IdUid(17, 6741874425878006776),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -123,6 +123,12 @@ final _entities = <obx_int.ModelEntity>[
         id: const obx_int.IdUid(16, 8797592265166134812),
         name: 'examReminderDaysBefore',
         type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(17, 6741874425878006776),
+        name: 'autoMuteEnabled',
+        type: 1,
         flags: 0,
       ),
     ],
@@ -376,7 +382,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
       objectToFB: (AppSettings object, fb.Builder fbb) {
         final themeIdOffset = fbb.writeString(object.themeId);
-        fbb.startTable(17);
+        fbb.startTable(18);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, themeIdOffset);
         fbb.addInt64(2, object.firstDayOfWeek);
@@ -393,6 +399,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         fbb.addInt64(13, object.homeworkReminderDaysBefore);
         fbb.addBool(14, object.examRemindersEnabled);
         fbb.addInt64(15, object.examReminderDaysBefore);
+        fbb.addBool(16, object.autoMuteEnabled);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -487,6 +494,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
             rootOffset,
             34,
             0,
+          )
+          ..autoMuteEnabled = const fb.BoolReader().vTableGet(
+            buffer,
+            rootOffset,
+            36,
+            false,
           );
 
         return object;
@@ -808,6 +821,11 @@ class AppSettings_ {
   /// See [AppSettings.examReminderDaysBefore].
   static final examReminderDaysBefore = obx.QueryIntegerProperty<AppSettings>(
     _entities[0].properties[15],
+  );
+
+  /// See [AppSettings.autoMuteEnabled].
+  static final autoMuteEnabled = obx.QueryBooleanProperty<AppSettings>(
+    _entities[0].properties[16],
   );
 }
 

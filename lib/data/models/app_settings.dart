@@ -27,6 +27,10 @@ class AppSettings {
   @Property(type: PropertyType.date)
   DateTime? termEnd;
 
+  // --- Auto-mute ---
+  /// Turn on Do Not Disturb (alarms only) during lessons.
+  bool autoMuteEnabled = false;
+
   // --- Notifications (settings only; sending is not implemented yet) ---
   bool lessonRemindersEnabled = true;
   int lessonReminderMinutesBefore = 10;

@@ -10,7 +10,7 @@ The subjects, lessons, exams, homework, holidays and settings you enter are save
 
 ## Permissions
 
-The app asks to send notifications, set exact alarms, vibrate and run after your phone restarts. These are used only to deliver reminders for your lessons, homework and exams on time. None of them are used to collect information.
+The app asks to send notifications, set exact alarms, vibrate and run after your phone restarts. These are used only to deliver reminders for your lessons, homework and exams on time. If you turn on auto-mute, the app also asks for Do Not Disturb access, which it uses only to silence your phone while a lesson is in progress. None of these permissions are used to collect information.
 
 ## Device backups
 

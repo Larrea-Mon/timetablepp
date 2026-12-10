@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:4710587262116574695",
-      "lastPropertyId": "16:8797592265166134812",
+      "lastPropertyId": "17:6741874425878006776",
       "name": "AppSettings",
       "properties": [
         {
@@ -88,6 +88,11 @@
           "id": "16:8797592265166134812",
           "name": "examReminderDaysBefore",
           "type": 6
+        },
+        {
+          "id": "17:6741874425878006776",
+          "name": "autoMuteEnabled",
+          "type": 1
         }
       ],
       "relations": []

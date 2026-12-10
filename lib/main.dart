@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'automute/auto_mute_service.dart';
 import 'data/providers.dart';
 import 'data/timetable_repository.dart';
 import 'notifications/notification_service.dart';
@@ -20,11 +21,28 @@ Future<void> main() async {
   );
 }
 
-class TimetableApp extends ConsumerWidget {
+class TimetableApp extends ConsumerStatefulWidget {
   const TimetableApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TimetableApp> createState() => _TimetableAppState();
+}
+
+class _TimetableAppState extends ConsumerState<TimetableApp> {
+  @override
+  void initState() {
+    super.initState();
+    // Keep the native auto-mute schedule in step with the timetable. Runs on
+    // every launch too, which extends the schedule's 60-day horizon.
+    ref.listenManual(autoMutePlanProvider, (_, plan) {
+      if (plan != null) {
+        syncAutoMute(ref.read(autoMuteServiceProvider), plan);
+      }
+    }, fireImmediately: true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final String themeId = ref.watch(
       settingsProvider.select((settings) => settings.themeId),
     );
