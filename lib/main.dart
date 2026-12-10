@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'automute/auto_mute_service.dart';
 import 'data/providers.dart';
 import 'data/timetable_repository.dart';
+import 'homescreen/home_widget_service.dart';
 import 'notifications/notification_service.dart';
 import 'notifications/reminder_sync.dart';
 import 'router.dart';
@@ -15,6 +16,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final TimetableRepository repository = await TimetableRepository.open();
   await NotificationService.init();
+  HomeWidgetService.init();
 
   runApp(
     ProviderScope(
@@ -57,24 +59,32 @@ class _TimetableAppState extends ConsumerState<TimetableApp> {
       );
     }, fireImmediately: true);
 
-    // Recompute both when the app comes back to the foreground: this moves
-    // their time horizons forward and picks up exact-alarm access the user
+    // And the home-screen widgets' copy of today's lessons and upcoming tasks.
+    ref.listenManual(homeWidgetDataProvider, (_, data) {
+      if (data != null) HomeWidgetService.update(data);
+    }, fireImmediately: true);
+
+    // Recompute all three when the app comes back to the foreground: this moves
+    // their time horizons (and the widgets' "today") forward and picks up exact-alarm access the user
     // may have just granted in system settings.
     _lifecycle = AppLifecycleListener(
       onResume: () {
         ref.invalidate(autoMutePlanProvider);
         ref.invalidate(reminderPlanProvider);
+        ref.invalidate(homeWidgetDataProvider);
       },
     );
 
     NotificationService.onTap = _openRoute;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final String? launchRoute = NotificationService.launchRoute;
-      if (launchRoute != null) {
-        NotificationService.launchRoute = null;
-        _openRoute(launchRoute);
-      }
-      _askForNotificationPermissionOnce();
+    HomeWidgetService.onOpen = _openRoute;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // The app may have been launched by tapping a notification or a widget.
+      final String? launchRoute =
+          NotificationService.launchRoute ??
+          await HomeWidgetService.takeLaunchRoute();
+      NotificationService.launchRoute = null;
+      if (launchRoute != null && mounted) _openRoute(launchRoute);
+      await _askForNotificationPermissionOnce();
     });
   }
 
@@ -83,13 +93,14 @@ class _TimetableAppState extends ConsumerState<TimetableApp> {
     _lifecycle.dispose();
     _reminderDebounce?.cancel();
     NotificationService.onTap = null;
+    HomeWidgetService.onOpen = null;
     super.dispose();
   }
 
-  /// Opens the screen a tapped notification points to.
+  /// Opens the screen a tapped notification or widget points to.
   void _openRoute(String route) {
     // Top-level sections are switched to; detail pages open on top.
-    if (route == Routes.week) {
+    if (route == Routes.week || route == Routes.events) {
       router.go(route);
     } else {
       router.push(route);

@@ -1,5 +1,7 @@
 plugins {
     id("com.android.application")
+    // Compose compiler, for the Jetpack Glance home-screen widgets.
+    id("org.jetbrains.kotlin.plugin.compose")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -25,6 +27,10 @@ android {
         versionName = flutter.versionName
     }
 
+    buildFeatures {
+        compose = true
+    }
+
     buildTypes {
         release {
             // TODO: Add a real signing config before publishing.
@@ -45,4 +51,6 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // Home-screen widgets.
+    implementation("androidx.glance:glance-appwidget:1.2.0")
 }

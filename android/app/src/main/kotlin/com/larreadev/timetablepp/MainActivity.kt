@@ -7,8 +7,30 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var widgetChannel: MethodChannel? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Counterpart of lib/homescreen/home_widget_service.dart.
+        widgetChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "timetablepp/home_widgets")
+            .apply {
+                setMethodCallHandler { call, result ->
+                    when (call.method) {
+                        "update" -> {
+                            HomeWidgets.save(this@MainActivity, call.arguments as String)
+                            result.success(null)
+                        }
+                        // The route of the widget tap that started the app,
+                        // handed out once.
+                        "takeLaunchRoute" -> {
+                            val route = intent?.getStringExtra(HomeWidgets.EXTRA_ROUTE)
+                            intent?.removeExtra(HomeWidgets.EXTRA_ROUTE)
+                            result.success(route)
+                        }
+                        else -> result.notImplemented()
+                    }
+                }
+            }
         // Counterpart of lib/automute/auto_mute_service.dart.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "timetablepp/auto_mute")
             .setMethodCallHandler { call, result ->
@@ -47,5 +69,13 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    /** A widget was tapped while the app was already running. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val route = intent.getStringExtra(HomeWidgets.EXTRA_ROUTE) ?: return
+        intent.removeExtra(HomeWidgets.EXTRA_ROUTE)
+        widgetChannel?.invokeMethod("open", route)
     }
 }
