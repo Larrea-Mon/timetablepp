@@ -1,0 +1,259 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:4710587262116574695",
+      "lastPropertyId": "16:8797592265166134812",
+      "name": "AppSettings",
+      "properties": [
+        {
+          "id": "1:8031026539528229015",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:4359944012605191071",
+          "name": "themeId",
+          "type": 9
+        },
+        {
+          "id": "3:7103049329958508315",
+          "name": "firstDayOfWeek",
+          "type": 6
+        },
+        {
+          "id": "4:222676256964845980",
+          "name": "activeWeekdaysMask",
+          "type": 6
+        },
+        {
+          "id": "5:4259982343683804949",
+          "name": "weekviewStartHour",
+          "type": 6
+        },
+        {
+          "id": "6:1608942791178626553",
+          "name": "weekviewEndHour",
+          "type": 6
+        },
+        {
+          "id": "7:410283860020462644",
+          "name": "termStart",
+          "type": 10
+        },
+        {
+          "id": "8:8275417589479254465",
+          "name": "termEnd",
+          "type": 10
+        },
+        {
+          "id": "9:1644964045822729917",
+          "name": "lessonRemindersEnabled",
+          "type": 1
+        },
+        {
+          "id": "10:205679237345994403",
+          "name": "lessonReminderMinutesBefore",
+          "type": 6
+        },
+        {
+          "id": "11:4214203816115264230",
+          "name": "homeworkRemindersEnabled",
+          "type": 1
+        },
+        {
+          "id": "12:6944400122907588171",
+          "name": "homeworkReminderMinutesAfterClass",
+          "type": 6
+        },
+        {
+          "id": "13:8344287176776329978",
+          "name": "homeworkReminderFreeDayMinute",
+          "type": 6
+        },
+        {
+          "id": "14:2645877876611717693",
+          "name": "homeworkReminderDaysBefore",
+          "type": 6
+        },
+        {
+          "id": "15:5929019502356817903",
+          "name": "examRemindersEnabled",
+          "type": 1
+        },
+        {
+          "id": "16:8797592265166134812",
+          "name": "examReminderDaysBefore",
+          "type": 6
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:188293157533192450",
+      "lastPropertyId": "7:2429640560661442762",
+      "name": "Event",
+      "properties": [
+        {
+          "id": "1:2575158753750607564",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:8553728733745348263",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:309778571439016262",
+          "name": "notes",
+          "type": 9
+        },
+        {
+          "id": "4:5076225049321763438",
+          "name": "completed",
+          "type": 1
+        },
+        {
+          "id": "5:2616826096609385859",
+          "name": "date",
+          "type": 10
+        },
+        {
+          "id": "6:6893832208084475340",
+          "name": "dbType",
+          "type": 9
+        },
+        {
+          "id": "7:2429640560661442762",
+          "name": "subjectId",
+          "indexId": "1:1345687650365118738",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Subject"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "3:7497088763371983337",
+      "lastPropertyId": "4:4980119999970787589",
+      "name": "Holiday",
+      "properties": [
+        {
+          "id": "1:1843169402050829520",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:5753901462418631934",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:1947781000639425885",
+          "name": "start",
+          "type": 10
+        },
+        {
+          "id": "4:4980119999970787589",
+          "name": "end",
+          "type": 10
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "4:7859056102395125382",
+      "lastPropertyId": "5:2271456487362603830",
+      "name": "Lesson",
+      "properties": [
+        {
+          "id": "1:9119231917101486248",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:8556241165040844537",
+          "name": "weekday",
+          "type": 6
+        },
+        {
+          "id": "3:3697960494043929644",
+          "name": "startMinute",
+          "type": 6
+        },
+        {
+          "id": "4:3332538398294352055",
+          "name": "endMinute",
+          "type": 6
+        },
+        {
+          "id": "5:2271456487362603830",
+          "name": "subjectId",
+          "indexId": "2:7265854186208916754",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Subject"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "5:2384853998843318040",
+      "lastPropertyId": "6:248426525042693618",
+      "name": "Subject",
+      "properties": [
+        {
+          "id": "1:7646945047300193181",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:8829479520505228344",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:8548957774643176445",
+          "name": "abbreviation",
+          "type": 9
+        },
+        {
+          "id": "4:5292829522285847090",
+          "name": "teacher",
+          "type": 9
+        },
+        {
+          "id": "5:4738539616859356179",
+          "name": "place",
+          "type": 9
+        },
+        {
+          "id": "6:248426525042693618",
+          "name": "dbColor",
+          "type": 9
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "5:2384853998843318040",
+  "lastIndexId": "2:7265854186208916754",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

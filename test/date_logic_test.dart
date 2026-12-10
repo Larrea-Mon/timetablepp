@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:timetablepp/Control/date_picker_limits.dart';
-import 'package:timetablepp/Control/main_controller.dart';
-import 'package:timetablepp/Control/weekview_controller.dart';
+import 'package:timetablepp/core/dates.dart';
+import 'package:timetablepp/core/weekdays.dart';
 
 void main() {
   group('weekdaysStartingFrom', () {
