@@ -80,11 +80,14 @@ class DatabaseController {
     _subjectBox.put(subject);
   }
 
+  /// Deletes a subject together with all of its lessons and events, in a
+  /// single transaction so a failure can't leave orphans behind.
   void removeSubject(int id) {
-    int i = removeSubjectEvents(id);
-    int j = removeSubjectLessons(id);
-    _subjectBox.remove(id);
-    debugPrint('[DatabaseController]: removeSubject(): Borrado Subject $id con $i eventos y $j asignaturas.');
+    objectbox.store.runInTransaction(TxMode.write, () {
+      removeSubjectEvents(id);
+      removeSubjectLessons(id);
+      _subjectBox.remove(id);
+    });
   }
 
   List<Subject> getAllSubjects() {
@@ -128,15 +131,10 @@ class DatabaseController {
   }
 
   int removeSubjectEvents(int id) {
-    int i = 0;
-    List<Event> events = getAllEvents();
-    for (var element in events) {
-      if (element.subject.target?.id == id) {
-        removeEvent(element.id);
-        i++;
-      }
-    }
-    return i;
+    final query = _eventsBox.query(Event_.subject.equals(id)).build();
+    final int removed = query.remove();
+    query.close();
+    return removed;
   }
 
   int removeAllEvents() {
@@ -239,15 +237,10 @@ class DatabaseController {
   }
   
   int removeSubjectLessons(int id) {
-    int i = 0;
-    List<Lesson> lessons = getAllLessons();
-    for (var element in lessons) {
-      if (element.subject.target?.id == id) {
-        removeLesson(element.id);
-        i++;
-      }
-    }
-    return i;
+    final query = _lessonsBox.query(Lesson_.subject.equals(id)).build();
+    final int removed = query.remove();
+    query.close();
+    return removed;
   }
 
   //LESSON ACABA AQUI

@@ -138,12 +138,19 @@ class _EventsPageState extends State<EventsPage> {
               color: MainController()
                   .getColorFromName(myExam.subject.target!.color),
             ),
-            title: Text('${myExam.name}'),
+            title: Text(
+              myExam.name,
+              style: myExam.status
+                  ? TextStyle(decoration: TextDecoration.lineThrough)
+                  : null,
+            ),
             isThreeLine: true,
             subtitle: Text(
                 '${myExam.date.year}/${myExam.date.month}/${myExam.date.day}\n' +
                     '${myExam.notes}'),
-            enabled: !myExam.status,
+            // Completed events are dimmed but stay tappable so they can be edited.
+            textColor:
+                myExam.status ? Theme.of(context).disabledColor : null,
             trailing: Checkbox(
               value: myExam.status,
               onChanged: (value) {
@@ -185,11 +192,18 @@ class _EventsPageState extends State<EventsPage> {
               color: MainController()
                   .getColorFromName(myHomework.subject.target!.color),
             ),
-            title: Text('${myHomework.name}'),
+            title: Text(
+              myHomework.name,
+              style: myHomework.status
+                  ? TextStyle(decoration: TextDecoration.lineThrough)
+                  : null,
+            ),
             subtitle: Text(
                 '${myHomework.date.year}/${myHomework.date.month}/${myHomework.date.day}\n' +
                     '${myHomework.notes}'),
-            enabled: !myHomework.status,
+            // Completed events are dimmed but stay tappable so they can be edited.
+            textColor:
+                myHomework.status ? Theme.of(context).disabledColor : null,
             trailing: Checkbox(
               value: myHomework.status,
               onChanged: (value) {

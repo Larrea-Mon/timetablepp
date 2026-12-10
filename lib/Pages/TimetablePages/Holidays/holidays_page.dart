@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:timetablepp/Control/database_controller.dart';
+import 'package:timetablepp/Control/date_picker_limits.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Pages/SettingsPages/settings_a_page.dart';
 import 'package:timetablepp/Pages/TimetablePages/Events/events_page.dart';
@@ -194,8 +195,10 @@ class TopListTileState extends State<TopListTile> {
       onTap: () async {
         DateTime? pickedDate = await showDatePicker(
             context: context,
-            firstDate: DateTime(2020),
-            lastDate: DateTime(2025));
+            initialDate:
+                initialPickerDate(MainController().getTermPeriod().start),
+            firstDate: kFirstPickableDate,
+            lastDate: kLastPickableDate);
 
         if (pickedDate != null) {
           debugPrint(pickedDate.toString());
@@ -229,8 +232,10 @@ class BottomListTileState extends State<BottomListTile> {
       onTap: () async {
         DateTime? pickedDate = await showDatePicker(
             context: context,
-            firstDate: DateTime(2020),
-            lastDate: DateTime(2099));
+            initialDate:
+                initialPickerDate(MainController().getTermPeriod().end),
+            firstDate: kFirstPickableDate,
+            lastDate: kLastPickableDate);
 
         if (pickedDate != null) {
           debugPrint(pickedDate.toString());

@@ -9,6 +9,7 @@ import 'package:timetablepp/Control/weekview_controller.dart';
 import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Models/subject.dart';
 import 'package:timetablepp/Pages/SettingsPages/Timetable/settings_weekview_times_page.dart';
+import 'package:timetablepp/Pages/shared_widgets.dart';
 
 class EditLessonPage extends StatefulWidget {
   const EditLessonPage({super.key});
@@ -24,29 +25,34 @@ class _EditLessonPageState extends State<EditLessonPage> {
   }
 
   //MATERIALES NECESARIOS PARA EL ASUNTO
-  TextEditingController subjectController = TextEditingController(
-      text: MainController().getCurrentLesson().subject.target!.name!);
   Color pickedcolor = Colors.black;
   int pickedDayOfTheWeek = MainController().getCurrentLesson().getDay();
   TimeOfDay pickedStartTime =
       MainController().getCurrentLesson().getStartTimeOfDay();
   TimeOfDay pickedEndTime =
       MainController().getCurrentLesson().getEndTimeOfDay();
-  late Subject pickedSubject;
+  Subject? pickedSubject = MainController().getCurrentLesson().subject.target;
 
   late AppBar myAppBar = AppBar(
     title: Text(MainController().getCurrentLesson().subject.target!.name!),
     actions: [
       IconButton(
-        onPressed: (){
-          debugPrint('${MainController().getCurrentLesson()}');
+        onPressed: () async {
+          final lesson = MainController().getCurrentLesson();
+          final confirmed = await confirmDelete(
+            context,
+            'esta clase de ${lesson.subject.target?.name ?? ''}',
+          );
+          if (!confirmed || !mounted) return;
+          MainController().deleteCurrentLesson();
+          Navigator.of(context).pop();
         },
-        icon: Icon(Icons.info),
+        icon: Icon(Icons.delete),
       ),
       IconButton(
         onPressed: () {
-          debugPrint('[ADDLESSONPAGE]: ${subjectController.text}');
-          if (subjectController.text.trim() != '') {
+          final Subject? subject = pickedSubject;
+          if (subject != null) {
             if ((pickedStartTime.hour > pickedEndTime.hour) ||
                 ((pickedStartTime.hour == pickedEndTime.hour) &&
                     (pickedStartTime.minute > pickedEndTime.minute))) {
@@ -57,15 +63,11 @@ class _EditLessonPageState extends State<EditLessonPage> {
               Lesson myLesson = MainController().getCurrentLesson();
                myLesson.day = pickedDayOfTheWeek;
               myLesson.setStartTimeOfDay(pickedStartTime);
-              myLesson.setEndTimeOfDay(pickedEndTime); 
+              myLesson.setEndTimeOfDay(pickedEndTime);
+              myLesson.subject.target = subject;
               MainController().setCurrentLesson(myLesson);
               MainController().pushCurrentLesson();
-              //myLesson.subject.target = pickedSubject;
-              //DatabaseController().putLesson(myLesson);
               Navigator.of(context).pop();
-              Fluttertoast.showToast(
-                  msg: 'Recarga la página para ver tus cambios',
-                  backgroundColor: Colors.grey);
             }
           } else {
             Fluttertoast.showToast(
@@ -78,46 +80,16 @@ class _EditLessonPageState extends State<EditLessonPage> {
     ],
   );
 
-  DropdownMenu _buildSubjectPickerDropDown() {
-    var list = WeekviewController().getAllSubjects();
-
-    List<DropdownMenuEntry> entriesList = List.empty(growable: true);
-    for (var subject in list) {
-      entriesList.add(
-        DropdownMenuEntry(
-          label: subject.name!,
-          value: subject.id,
-          leadingIcon: Icon(
-            Icons.circle,
-            color: MainController().getColorFromName(subject.color),
-          ),
-        ),
-      );
-    }
-
-    DropdownMenu result = DropdownMenu(
-      dropdownMenuEntries: entriesList,
-      controller: subjectController,
-      label: Text('Asignatura'),
-      onSelected: (value) {
-        pickedSubject = list.firstWhere((element) => element.id == value);
-      },
-    );
-    return result;
-  }
-
-  ListTile _buildPickSubjectListTile() {
-    ListTile result = ListTile(
-      contentPadding: EdgeInsets.fromLTRB(50, 20, 50, 0),
-      //title: Text('Asignatura:'),
-      leading: Icon(
-        Icons.book,
-        size: 40,
-        color: pickedcolor,
+  Widget _buildPickSubjectListTile() {
+    // Not a ListTile trailing widget: long subject names would make the
+    // dropdown wider than the tile, which ListTile reports as an error.
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
+      child: SubjectDropdown(
+        initialSubject: pickedSubject,
+        onSelected: (subject) => pickedSubject = subject,
       ),
-      trailing: _buildSubjectPickerDropDown(),
     );
-    return result;
   }
 
   Column _buildPickDayOfTheWeekColumn() {

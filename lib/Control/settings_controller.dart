@@ -349,7 +349,7 @@ class SettingsController {
     debugPrint(
         '[SettingsController]: setFirstDayOfTheWeek: $firstDayOfTheWeek');
 
-    if ((firstDayOfTheWeek < 8) || (firstDayOfTheWeek > 0)) {
+    if (firstDayOfTheWeek >= 1 && firstDayOfTheWeek <= 7) {
       _settings.firstDayOfTheWeek = firstDayOfTheWeek;
       pushSettings();
     } else {

@@ -69,161 +69,35 @@ class WeekviewController {
     return result;
   }
 
-  List<TimePlannerTitle> getActiveDays() {
-    List<TimePlannerTitle> result = List.empty(growable: true);
+  static const List<String> _dayNames = [
+    'Lunes',
+    'Martes',
+    'Miércoles',
+    'Jueves',
+    'Viernes',
+    'Sábado',
+    'Domingo',
+  ];
 
-    switch (SettingsController().getFirstDayOfTheWeek()) {
-      case 1:
-        result.addAll([
-          if (SettingsController().getIsMondayActive())
-            TimePlannerTitle(title: 'Lunes'),
-          if (SettingsController().getIsTuesdayActive())
-            TimePlannerTitle(title: 'Martes'),
-          if (SettingsController().getIsWednesdayActive())
-            TimePlannerTitle(title: 'Miercoles'),
-          if (SettingsController().getIsThursdayActive())
-            TimePlannerTitle(title: 'Jueves'),
-          if (SettingsController().getIsFridayActive())
-            TimePlannerTitle(title: 'Viernes'),
-          if (SettingsController().getIsSaturdayActive())
-            TimePlannerTitle(title: 'Sábado'),
-          if (SettingsController().getIsSundayActive())
-            TimePlannerTitle(title: 'Domingo'),
-        ]);
-        break;
-      case 2:
-        result.addAll([
-          if (SettingsController().getIsTuesdayActive())
-            TimePlannerTitle(title: 'Martes'),
-          if (SettingsController().getIsWednesdayActive())
-            TimePlannerTitle(title: 'Miercoles'),
-          if (SettingsController().getIsThursdayActive())
-            TimePlannerTitle(title: 'Jueves'),
-          if (SettingsController().getIsFridayActive())
-            TimePlannerTitle(title: 'Viernes'),
-          if (SettingsController().getIsSaturdayActive())
-            TimePlannerTitle(title: 'Sábado'),
-          if (SettingsController().getIsSundayActive())
-            TimePlannerTitle(title: 'Domingo'),
-          if (SettingsController().getIsMondayActive())
-            TimePlannerTitle(title: 'Lunes'),
-        ]);
-        break;
-      case 3:
-        result.addAll([
-          if (SettingsController().getIsWednesdayActive())
-            TimePlannerTitle(title: 'Miercoles'),
-          if (SettingsController().getIsThursdayActive())
-            TimePlannerTitle(title: 'Jueves'),
-          if (SettingsController().getIsFridayActive())
-            TimePlannerTitle(title: 'Viernes'),
-          if (SettingsController().getIsSaturdayActive())
-            TimePlannerTitle(title: 'Sábado'),
-          if (SettingsController().getIsSundayActive())
-            TimePlannerTitle(title: 'Domingo'),
-          if (SettingsController().getIsMondayActive())
-            TimePlannerTitle(title: 'Lunes'),
-          if (SettingsController().getIsTuesdayActive())
-            TimePlannerTitle(title: 'Martes'),
-        ]);
-      case 4:
-        result.addAll([
-          if (SettingsController().getIsThursdayActive())
-            TimePlannerTitle(title: 'Jueves'),
-          if (SettingsController().getIsFridayActive())
-            TimePlannerTitle(title: 'Viernes'),
-          if (SettingsController().getIsSaturdayActive())
-            TimePlannerTitle(title: 'Sábado'),
-          if (SettingsController().getIsSundayActive())
-            TimePlannerTitle(title: 'Domingo'),
-          if (SettingsController().getIsMondayActive())
-            TimePlannerTitle(title: 'Lunes'),
-          if (SettingsController().getIsTuesdayActive())
-            TimePlannerTitle(title: 'Martes'),
-          if (SettingsController().getIsWednesdayActive())
-            TimePlannerTitle(title: 'Miercoles'),
-        ]);
-        break;
-      case 5:
-        result.addAll([
-          if (SettingsController().getIsFridayActive())
-            TimePlannerTitle(title: 'Viernes'),
-          if (SettingsController().getIsSaturdayActive())
-            TimePlannerTitle(title: 'Sábado'),
-          if (SettingsController().getIsSundayActive())
-            TimePlannerTitle(title: 'Domingo'),
-          if (SettingsController().getIsMondayActive())
-            TimePlannerTitle(title: 'Lunes'),
-          if (SettingsController().getIsTuesdayActive())
-            TimePlannerTitle(title: 'Martes'),
-          if (SettingsController().getIsWednesdayActive())
-            TimePlannerTitle(title: 'Miercoles'),
-          if (SettingsController().getIsThursdayActive())
-            TimePlannerTitle(title: 'Jueves'),
-        ]);
-        break;
-      case 6:
-        result.addAll([
-          if (SettingsController().getIsSaturdayActive())
-            TimePlannerTitle(title: 'Sábado'),
-          if (SettingsController().getIsSundayActive())
-            TimePlannerTitle(title: 'Domingo'),
-          if (SettingsController().getIsMondayActive())
-            TimePlannerTitle(title: 'Lunes'),
-          if (SettingsController().getIsTuesdayActive())
-            TimePlannerTitle(title: 'Martes'),
-          if (SettingsController().getIsWednesdayActive())
-            TimePlannerTitle(title: 'Miercoles'),
-          if (SettingsController().getIsThursdayActive())
-            TimePlannerTitle(title: 'Jueves'),
-          if (SettingsController().getIsFridayActive())
-            TimePlannerTitle(title: 'Viernes'),
-        ]);
-        break;
-      case 7:
-        result.addAll([
-          if (SettingsController().getIsSundayActive())
-            TimePlannerTitle(title: 'Domingo'),
-          if (SettingsController().getIsMondayActive())
-            TimePlannerTitle(title: 'Lunes'),
-          if (SettingsController().getIsTuesdayActive())
-            TimePlannerTitle(title: 'Martes'),
-          if (SettingsController().getIsWednesdayActive())
-            TimePlannerTitle(title: 'Miercoles'),
-          if (SettingsController().getIsThursdayActive())
-            TimePlannerTitle(title: 'Jueves'),
-          if (SettingsController().getIsFridayActive())
-            TimePlannerTitle(title: 'Viernes'),
-          if (SettingsController().getIsSaturdayActive())
-            TimePlannerTitle(title: 'Sábado'),
-        ]);
-        break;
-      default:
-        result.addAll(
-          [
-            if (SettingsController().getIsMondayActive())
-              TimePlannerTitle(title: 'Lunes'),
-            if (SettingsController().getIsTuesdayActive())
-              TimePlannerTitle(title: 'Martes'),
-            if (SettingsController().getIsWednesdayActive())
-              TimePlannerTitle(title: 'Miercoles'),
-            if (SettingsController().getIsThursdayActive())
-              TimePlannerTitle(title: 'Jueves'),
-            if (SettingsController().getIsFridayActive())
-              TimePlannerTitle(title: 'Viernes'),
-            if (SettingsController().getIsSaturdayActive())
-              TimePlannerTitle(title: 'Sábado'),
-            if (SettingsController().getIsSundayActive())
-              TimePlannerTitle(title: 'Domingo'),
-          ],
-        );
-    }
-    return result;
+  /// The active weekdays (1 = Monday ... 7 = Sunday) in display order,
+  /// starting from the user's first day of the week.
+  List<int> getActiveDaysInOrder() {
+    return weekdaysStartingFrom(SettingsController().getFirstDayOfTheWeek())
+        .where((day) => SettingsController().getIsDayActive(day: day))
+        .toList();
+  }
+
+  List<TimePlannerTitle> getActiveDays() {
+    return [
+      for (final day in getActiveDaysInOrder())
+        TimePlannerTitle(title: _dayNames[day - 1]),
+    ];
   }
 
   List<Lesson> getLessonsDay({required int day}) {
     debugPrint(
-        '[WeekviewBackend]: getLessonsDay(): me han pedido el numero de clases del día de la semana:$day');
+      '[WeekviewBackend]: getLessonsDay(): me han pedido el numero de clases del día de la semana:$day',
+    );
     List<Lesson> result = List.empty(growable: true);
     List<Lesson> lessons = DatabaseController().getActiveLessons();
     ('[WeekviewBackend]: getLessonsDay(): Hay un total de ${lessons.length} lessons.');
@@ -247,3 +121,9 @@ class WeekviewController {
     return DatabaseController().getAllSubjects();
   }
 }
+
+/// All seven weekdays (1 = Monday ... 7 = Sunday) in order, starting at
+/// [firstDay]. For example `weekdaysStartingFrom(7)` is `[7, 1, 2, 3, 4, 5, 6]`.
+List<int> weekdaysStartingFrom(int firstDay) => [
+      for (var i = 0; i < 7; i++) ((firstDay - 1 + i) % 7) + 1,
+    ];

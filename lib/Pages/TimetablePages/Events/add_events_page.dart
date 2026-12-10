@@ -2,12 +2,14 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:timetablepp/Control/date_picker_limits.dart';
 import 'package:timetablepp/Control/events_controller.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Control/weekview_controller.dart';
 import 'package:timetablepp/Models/event.dart';
 import 'package:timetablepp/Models/holidayperiod.dart';
 import 'package:timetablepp/Models/subject.dart';
+import 'package:timetablepp/Pages/shared_widgets.dart';
 
 class AddEventsPage extends StatefulWidget {
   const AddEventsPage({super.key});
@@ -27,12 +29,11 @@ class _AddEventsPageState extends State<AddEventsPage> {
   EventTypes _currentEventType = EventTypes.exam;
   //TEXCONTROLLERS: A MI
   Color pickedcolor = Colors.black;
-  final TextEditingController subjectController = TextEditingController();
   final TextEditingController myNameController =
       TextEditingController(text: '');
   final TextEditingController myInfoController =
       TextEditingController(text: '');
-  late Subject? pickedSubject;
+  Subject? pickedSubject;
 
 //FINAL DE LOS TEXTCONTROLLERS
   @override
@@ -43,18 +44,15 @@ class _AddEventsPageState extends State<AddEventsPage> {
     );
   }
 
-  ListTile _buildPickSubjectListTile() {
-    ListTile result = ListTile(
-      contentPadding: EdgeInsets.fromLTRB(30, 20, 80, 0),
-      //title: Text('Asignatura:'),
-      /*leading: Icon(
-        Icons.book,
-        size: 40,
-        color: pickedcolor,
-      ),*/
-      trailing: _buildSubjectPickerDropDown(),
+  Widget _buildPickSubjectListTile() {
+    // Not a ListTile trailing widget: long subject names would make the
+    // dropdown wider than the tile, which ListTile reports as an error.
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
+      child: SubjectDropdown(
+        onSelected: (subject) => pickedSubject = subject,
+      ),
     );
-    return result;
   }
 
   Column _buildMyMainColumn() {
@@ -151,34 +149,6 @@ class _AddEventsPageState extends State<AddEventsPage> {
     );
   }
 
-  DropdownMenu _buildSubjectPickerDropDown() {
-    var list = WeekviewController().getAllSubjects();
-
-    List<DropdownMenuEntry> entriesList = List.empty(growable: true);
-    for (var subject in list) {
-      entriesList.add(
-        DropdownMenuEntry(
-          label: subject.name!,
-          value: subject.id,
-          leadingIcon: Icon(
-            Icons.circle,
-            color: MainController().getColorFromName(subject.color),
-          ),
-        ),
-      );
-    }
-
-    DropdownMenu result = DropdownMenu(
-      dropdownMenuEntries: entriesList,
-      controller: subjectController,
-      label: Text('Asignatura'),
-      onSelected: (value) {
-        pickedSubject = list.firstWhere((element) => element.id == value);
-      },
-    );
-    return result;
-  }
-
   Widget _buildDatePickerTile() {
     return ListTile(
       contentPadding: EdgeInsets.fromLTRB(20, 0, 0, 0),
@@ -190,8 +160,9 @@ class _AddEventsPageState extends State<AddEventsPage> {
       onTap: () async {
         DateTime? pickedDate = await showDatePicker(
             context: context,
-            firstDate: DateTime(2020, 01, 01),
-            lastDate: DateTime(2030, 12, 31));
+            initialDate: initialPickerDate(currentEvent.date),
+            firstDate: kFirstPickableDate,
+            lastDate: kLastPickableDate);
         if (pickedDate != null) {
           pickedTimeFlag = true;
           currentEvent.date = pickedDate;
@@ -245,7 +216,7 @@ class _AddEventsPageState extends State<AddEventsPage> {
           if (pickedTimeFlag == false) {
             Fluttertoast.showToast(msg: 'Añade una fecha al evento');
           } else {
-            if (subjectController.text.trim() == '') {
+            if (pickedSubject == null) {
               Fluttertoast.showToast(
                   msg: 'Todos los eventos deben tener una asignatura');
             } else {

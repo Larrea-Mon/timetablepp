@@ -7,6 +7,7 @@ import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Models/subject.dart';
 import 'package:timetablepp/Pages/TimetablePages/Subjects/materials_subject.dart';
+import 'package:timetablepp/Pages/shared_widgets.dart';
 
 class EditSubjectPage extends StatefulWidget {
   const EditSubjectPage({super.key});
@@ -31,10 +32,16 @@ class _EditSubjectPageState extends State<EditSubjectPage> {
 
   buildDeleteButton() {
     return IconButton(
-      onPressed: () => {
-        DatabaseController().removeSubject(subject.id), //THIS WILL ALSO DELETE ALL RELATED EVENTS AND ETC
-        Fluttertoast.showToast(msg: "Deleted ${subject.name}"),
-        Navigator.pop(context),
+      onPressed: () async {
+        final confirmed = await confirmDelete(
+          context,
+          subject.name ?? '',
+          details: 'También se borrarán todas sus clases, tareas y exámenes. '
+              'Esta acción no se puede deshacer.',
+        );
+        if (!confirmed || !mounted) return;
+        DatabaseController().removeSubject(subject.id);
+        Navigator.pop(context);
       },
       padding: EdgeInsets.fromLTRB(15, 0, 15, 0),
       icon: Icon(Icons.delete),

@@ -2,9 +2,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:timetablepp/Control/date_picker_limits.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Models/holidayperiod.dart';
 import 'package:timetablepp/Models/subject.dart';
+import 'package:timetablepp/Pages/shared_widgets.dart';
 
 Future<void> dialogBuilder(BuildContext context) {
   return showDialog(
@@ -26,16 +28,15 @@ Future<void> dialogBuilder(BuildContext context) {
       });
 }
 
-buildDeleteButton(context) {
+IconButton buildDeleteButton(BuildContext context) {
   var a = MainController().getCurrentHoliday().getName();
 
   return IconButton(
-      onPressed: () => {
-            Fluttertoast.showToast(
-                msg: "Deleted $a.", backgroundColor: Colors.grey),
-            MainController().deleteCurrentHoliday(),
-            Navigator.pop(context)
-          },
+      onPressed: () async {
+        if (!await confirmDelete(context, a) || !context.mounted) return;
+        MainController().deleteCurrentHoliday();
+        Navigator.pop(context);
+      },
       padding: EdgeInsets.fromLTRB(15, 0, 15, 0),
       icon: Icon(Icons.delete));
 }
@@ -78,3 +79,62 @@ buildSaveHolidayIcon(TextEditingController myController, Icon icon, context) {
         },
       );
     }
+
+class HolidayDateStartPicker extends StatefulWidget {
+  const HolidayDateStartPicker({super.key});
+  @override
+  State<HolidayDateStartPicker> createState() => HolidayDateStartPickerState();
+}
+
+class HolidayDateStartPickerState extends State<HolidayDateStartPicker> {
+  @override
+  Widget build(BuildContext context) {
+    final holiday = MainController().getCurrentHoliday();
+    return ListTile(
+      leading: Icon(Icons.calendar_today),
+      title: Text(holiday.getStartAsString()),
+      onTap: () async {
+        final DateTime? pickedDate = await showDatePicker(
+          context: context,
+          initialDate: initialPickerDate(holiday.start),
+          firstDate: kFirstPickableDate,
+          lastDate: kLastPickableDate,
+        );
+        if (pickedDate != null) {
+          holiday.setStart(pickedDate);
+          setState(() {});
+        }
+      },
+    );
+  }
+}
+
+class HolidayDateEndPicker extends StatefulWidget {
+  const HolidayDateEndPicker({super.key});
+  @override
+  State<HolidayDateEndPicker> createState() => HolidayDateEndPickerState();
+}
+
+class HolidayDateEndPickerState extends State<HolidayDateEndPicker> {
+  @override
+  Widget build(BuildContext context) {
+    final holiday = MainController().getCurrentHoliday();
+    return ListTile(
+      leading: Icon(Icons.calendar_month_outlined),
+      title: Text(holiday.getEndAsString()),
+      onTap: () async {
+        final DateTime? pickedDate = await showDatePicker(
+          context: context,
+          // Default to the start date so short holidays need fewer taps.
+          initialDate: initialPickerDate(holiday.end ?? holiday.start),
+          firstDate: kFirstPickableDate,
+          lastDate: kLastPickableDate,
+        );
+        if (pickedDate != null) {
+          holiday.setEnd(pickedDate);
+          setState(() {});
+        }
+      },
+    );
+  }
+}

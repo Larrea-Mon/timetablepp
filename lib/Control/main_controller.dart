@@ -90,9 +90,9 @@ class MainController {
   }
 
   void resetCurrentHoliday() {
-    _currentHolidayPeriod.end = null;
-    _currentHolidayPeriod.start = null;
-    _currentHolidayPeriod.name = '';
+    // Must be a new object: reusing the previous one would keep its database
+    // id, so saving would overwrite the last holiday instead of adding one.
+    _currentHolidayPeriod = HolidayPeriod(start: null, end: null, name: '');
   }
 
   void pushCurrentHoliday(String name) {
@@ -200,36 +200,31 @@ class MainController {
   }
 
   String getUpcomingEventsText() {
-    List<Event> events =
-        DatabaseController().getAllEventsType(EventTypes.homework);
-    events = _trimEvents(events);
-    int tareas0 = 0;
-    int tareas1 = 0;
-    int tareas2 = 0;
-    int tareas3 = 0;
-    int examenes3 = 0;
-
-    for (var ev in events) {
-      if (ev.date.isBefore(DateTime.now())) {
-        tareas0++;
-      } else if (ev.date.day == DateTime.now().day) {
-        tareas1++;
-      } else if (ev.date.day == DateTime.now().day + 1) {
-        tareas2++;
+    final DateTime now = DateTime.now();
+    int overdue = 0;
+    int dueToday = 0;
+    int dueTomorrow = 0;
+    int dueLater = 0;
+    for (final homework in _trimEvents(
+      DatabaseController().getAllEventsType(EventTypes.homework),
+    )) {
+      final int days = daysFromToday(homework.date, now);
+      if (days < 0) {
+        overdue++;
+      } else if (days == 0) {
+        dueToday++;
+      } else if (days == 1) {
+        dueTomorrow++;
       } else {
-        tareas3++;
-      }
-    }
-    List<Event> exames = DatabaseController().getAllEventsType(EventTypes.exam);
-    exames = _trimEvents(exames);
-    for (var ex in exames) {
-      if(ex.date.isAfter(DateTime.now())){
-        examenes3++;
+        dueLater++;
       }
     }
 
+    final int upcomingExams = _trimEvents(
+      DatabaseController().getAllEventsType(EventTypes.exam),
+    ).where((exam) => daysFromToday(exam.date, now) >= 0).length;
 
-    return "$tareas0 Tareas atrasadas\n$tareas1 Tareas hoy, $tareas2 mañana\n$tareas3 Tareas futuras.\n$examenes3 Exámenes futuros";
+    return "$overdue Tareas atrasadas\n$dueToday Tareas hoy, $dueTomorrow mañana\n$dueLater Tareas futuras.\n$upcomingExams Exámenes futuros";
   }
 
   List<Event> _trimEvents(List<Event> events) {
@@ -246,4 +241,13 @@ class MainController {
 void todoButton() {
   Fluttertoast.showToast(
       msg: '//TODO implementar esto', backgroundColor: Colors.grey);
+}
+
+/// Whole calendar days from [now]'s date to [date]'s date: 0 = today,
+/// 1 = tomorrow, -1 = yesterday. The time of day is ignored.
+int daysFromToday(DateTime date, DateTime now) {
+  // Use UTC midnights so daylight saving changes can't shift the result.
+  final DateTime day = DateTime.utc(date.year, date.month, date.day);
+  final DateTime today = DateTime.utc(now.year, now.month, now.day);
+  return day.difference(today).inDays;
 }

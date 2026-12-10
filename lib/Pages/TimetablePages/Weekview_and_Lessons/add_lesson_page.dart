@@ -9,6 +9,7 @@ import 'package:timetablepp/Control/weekview_controller.dart';
 import 'package:timetablepp/Models/lesson.dart';
 import 'package:timetablepp/Models/subject.dart';
 import 'package:timetablepp/Pages/SettingsPages/Timetable/settings_weekview_times_page.dart';
+import 'package:timetablepp/Pages/shared_widgets.dart';
 
 class AddLessonPage extends StatefulWidget {
   const AddLessonPage({super.key});
@@ -24,12 +25,11 @@ class _AddLessonPageState extends State<AddLessonPage> {
   }
 
   //MATERIALES NECESARIOS PARA EL ASUNTO
-  TextEditingController subjectController = TextEditingController();
   Color pickedcolor = Colors.black;
   int pickedDayOfTheWeek = 1;
   TimeOfDay pickedStartTime = TimeOfDay(hour: 10, minute: 0);
   TimeOfDay pickedEndTime = TimeOfDay(hour: 11, minute: 0);
-  late Subject pickedSubject;
+  Subject? pickedSubject;
 
   late AppBar myAppBar = AppBar(
     title: Text('Nueva Clase'),
@@ -40,8 +40,8 @@ class _AddLessonPageState extends State<AddLessonPage> {
       ),
       IconButton(
         onPressed: () {
-          debugPrint('[ADDLESSONPAGE]: ${subjectController.text}');
-          if (subjectController.text.trim() != '') {
+          final Subject? subject = pickedSubject;
+          if (subject != null) {
             if ((pickedStartTime.hour > pickedEndTime.hour) ||
                 ((pickedStartTime.hour == pickedEndTime.hour) &&
                     (pickedStartTime.minute > pickedEndTime.minute))) {
@@ -53,12 +53,9 @@ class _AddLessonPageState extends State<AddLessonPage> {
                   day: pickedDayOfTheWeek,
                   startTod: pickedStartTime,
                   endTod: pickedEndTime);
-              myLesson.subject.target = pickedSubject;
+              myLesson.subject.target = subject;
               DatabaseController().putLesson(myLesson);
               Navigator.of(context).pop();
-              Fluttertoast.showToast(
-                  msg: 'Recarga la página para ver tus cambios',
-                  backgroundColor: Colors.grey);
             }
           } else {
             Fluttertoast.showToast(
@@ -71,46 +68,15 @@ class _AddLessonPageState extends State<AddLessonPage> {
     ],
   );
 
-  DropdownMenu _buildSubjectPickerDropDown() {
-    var list = WeekviewController().getAllSubjects();
-
-    List<DropdownMenuEntry> entriesList = List.empty(growable: true);
-    for (var subject in list) {
-      entriesList.add(
-        DropdownMenuEntry(
-          label: subject.name!,
-          value: subject.id,
-          leadingIcon: Icon(
-            Icons.circle,
-            color: MainController().getColorFromName(subject.color),
-          ),
-        ),
-      );
-    }
-
-    DropdownMenu result = DropdownMenu(
-      dropdownMenuEntries: entriesList,
-      controller: subjectController,
-      label: Text('Asignatura'),
-      onSelected: (value) {
-        pickedSubject = list.firstWhere((element) => element.id == value);
-      },
-    );
-    return result;
-  }
-
-  ListTile _buildPickSubjectListTile() {
-    ListTile result = ListTile(
-      contentPadding: EdgeInsets.fromLTRB(50, 20, 50, 0),
-      //title: Text('Asignatura:'),
-      leading: Icon(
-        Icons.book,
-        size: 40,
-        color: pickedcolor,
+  Widget _buildPickSubjectListTile() {
+    // Not a ListTile trailing widget: long subject names would make the
+    // dropdown wider than the tile, which ListTile reports as an error.
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
+      child: SubjectDropdown(
+        onSelected: (subject) => pickedSubject = subject,
       ),
-      trailing: _buildSubjectPickerDropDown(),
     );
-    return result;
   }
 
   Column _buildPickDayOfTheWeekColumn() {

@@ -67,6 +67,8 @@ buildNameTextField(TextEditingController nameController) {
 buildAbvTextField(TextEditingController abvController) {
   return TextField(
     controller: abvController,
+    // The help dialog promises at most 4 letters; the week view cells are narrow.
+    maxLength: 4,
     decoration: InputDecoration(
       contentPadding: EdgeInsets.fromLTRB(12, 4, 12, 4),
       hintStyle: TextStyle(color: Colors.grey[150]),
