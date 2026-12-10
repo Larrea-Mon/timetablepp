@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:objectbox/objectbox.dart';
 import 'package:timetablepp/Models/subject.dart';
 
@@ -29,32 +28,11 @@ class Event {
     return '[Event]: id: $id, name: $name, date: $date, status: $status ,type: $type, subject: ${subject.target?.name}. \n notes: $notes';
   }
 
-  EventStatus getStatus() {
-    switch (status) {
-      case true:
-        return EventStatus.completed;
-      case false:
-        return EventStatus.uncompleted;
-      default:
-        debugPrint(
-            '[Event getstatus]: not True or False. How did this happen?');
-        return EventStatus.uncompleted;
-    }
-  }
+  EventStatus getStatus() =>
+      status ? EventStatus.completed : EventStatus.uncompleted;
 
   void setStatus(EventStatus status) {
-    switch (status) {
-      case EventStatus.completed:
-        this.status = true;
-        break;
-      case EventStatus.uncompleted:
-        this.status = false;
-        break;
-      default:
-        debugPrint(
-            '[Event setStatus($EventStatus)]: not uncompleted or completed.');
-        this.status = false;
-    }
+    this.status = status == EventStatus.completed;
   }
 
   setType(EventTypes type) {

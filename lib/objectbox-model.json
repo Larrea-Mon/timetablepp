@@ -51,9 +51,9 @@
         {
           "id": "5:6354421064310499119",
           "name": "subjectId",
+          "indexId": "1:8338900709183299503",
           "type": 11,
           "flags": 520,
-          "indexId": "1:8338900709183299503",
           "relationTarget": "Subject"
         },
         {
@@ -310,9 +310,9 @@
         {
           "id": "7:745669230237525194",
           "name": "subjectId",
+          "indexId": "2:5770692413815420973",
           "type": 11,
           "flags": 520,
-          "indexId": "2:5770692413815420973",
           "relationTarget": "Subject"
         }
       ],

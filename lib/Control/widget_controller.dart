@@ -1,8 +1,7 @@
 // ignore_for_file:prefer_final_fields, prefer_const_constructors, unused_import, unused_local_variable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart';
-import 'package:theme_provider/theme_provider.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 import 'package:timetablepp/Models/settingsbatch.dart';

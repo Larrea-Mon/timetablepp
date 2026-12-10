@@ -1,9 +1,8 @@
 // ignore_for_file: prefer_const_constructors, unused_import, prefer_const_literals_to_create_immutables
 
 import 'package:flex_color_picker/flex_color_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:theme_provider/theme_provider.dart';
 import 'package:timetablepp/Control/main_controller.dart';
 import 'package:timetablepp/Control/app_theme_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
@@ -80,19 +79,15 @@ class _SettingsAppearancePageState extends State<SettingsAppearancePage> {
     )) {
       case 'autumn':
         AppThemeController().setAppTheme('autumn');
-        ThemeProvider.controllerOf(context).setTheme('autumn');
         break;
       case 'winter':
         AppThemeController().setAppTheme('winter');
-        ThemeProvider.controllerOf(context).setTheme('winter');
         break;
       case 'spring':
         AppThemeController().setAppTheme('spring');
-        ThemeProvider.controllerOf(context).setTheme('spring');
         break;
       case 'summer':
         AppThemeController().setAppTheme('summer');
-        ThemeProvider.controllerOf(context).setTheme('summer');
         break;
       default:
         todoButton();

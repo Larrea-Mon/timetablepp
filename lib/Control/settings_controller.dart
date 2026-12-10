@@ -4,7 +4,7 @@ import 'dart:collection';
 import 'dart:ffi';
 
 import 'package:flex_color_picker/flex_color_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/objectbox.dart';

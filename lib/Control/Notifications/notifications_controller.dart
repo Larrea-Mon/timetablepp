@@ -1,9 +1,8 @@
 // ignore_for_file:prefer_final_fields, prefer_const_constructors, unused_import, unused_local_variable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:path/path.dart';
-import 'package:theme_provider/theme_provider.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 import 'package:timetablepp/Models/settingsbatch.dart';
@@ -15,12 +14,9 @@ import 'dart:io';
 // ignore: unnecessary_import
 import 'dart:typed_data';
 
-import 'package:device_info_plus/device_info_plus.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -29,9 +25,8 @@ import 'package:timezone/timezone.dart' as tz;
 
 Future<void> configureLocalTimeZone() async {
   tz.initializeTimeZones();
-  // ignore: unnecessary_nullable_for_final_variable_declarations
-  final String? timezoneName = await FlutterTimezone.getLocalTimezone();
-  tz.setLocalLocation(tz.getLocation(timezoneName!));
+  final timezone = await FlutterTimezone.getLocalTimezone();
+  tz.setLocalLocation(tz.getLocation(timezone.identifier));
 }
 
 @pragma('vm:entry-point')
@@ -70,7 +65,7 @@ class NotificationsController {
             AndroidFlutterLocalNotificationsPlugin>()!
         .requestPermission();
 */
-    _flutterLocalNotificationsPlugin.initialize(initializationSettings,
+    _flutterLocalNotificationsPlugin.initialize(settings: initializationSettings,
         onDidReceiveBackgroundNotificationResponse: null,
         onDidReceiveNotificationResponse: null);
   }

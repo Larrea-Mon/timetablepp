@@ -1,7 +1,6 @@
 // ignore_for_file: unused_import
 
-import 'package:flutter/material.dart';
-import 'package:theme_provider/theme_provider.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:timetablepp/Control/Notifications/notifications_controller.dart';
 import 'package:timetablepp/Control/app_theme_controller.dart';
 import 'package:timetablepp/Control/main_controller.dart';
@@ -16,8 +15,8 @@ Future<void> main() async {
   objectbox = await ObjectBox.create();
   await NotificationsController.init();
   MainController().initAll();
-  
-  
+  AppThemeController().initAppTheme();
+
   runApp(const MyApp());
 }
 
@@ -26,21 +25,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ThemeProvider(
-      //loadThemeOnInit: true,
-      themes: AppThemeController().getAppThemes(),
-      onInitCallback: (controller, previouslySavedThemeFuture) async {
-        AppThemeController().initAppTheme();
-        controller.setTheme(AppThemeController().getActiveTheme().id);
-      },
-      child: ThemeConsumer(
-        child: Builder(
-          builder: (themeContext) => MaterialApp(
-            theme: ThemeProvider.themeOf(themeContext).data,
-            title: 'Timetable++',
-            home: const DashboardPage(),
-          ),
-        ),
+    return ValueListenableBuilder<AppTheme>(
+      valueListenable: AppThemeController().activeTheme,
+      builder: (context, appTheme, _) => MaterialApp(
+        theme: appTheme.data,
+        title: 'Timetable++',
+        home: const DashboardPage(),
       ),
     );
   }

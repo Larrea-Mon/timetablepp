@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors, unnecessary_string_interpolations, prefer_adjacent_string_concatenation
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/events_controller.dart';
 import 'package:timetablepp/Control/main_controller.dart';

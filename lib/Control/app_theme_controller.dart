@@ -1,8 +1,7 @@
 // ignore_for_file:prefer_final_fields, prefer_const_constructors, unused_import, unused_local_variable
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart';
-import 'package:theme_provider/theme_provider.dart';
 import 'package:timetablepp/Control/database_controller.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 import 'package:timetablepp/Models/settingsbatch.dart';
@@ -16,7 +15,12 @@ class AppThemeController {
     return _instance;
   }
 
-  late AppTheme _appTheme;
+  /// The active theme. `MyApp` listens to this to rebuild with the new theme.
+  late final ValueNotifier<AppTheme> activeTheme =
+      ValueNotifier<AppTheme>(getAppThemes()[0]);
+
+  AppTheme get _appTheme => activeTheme.value;
+  set _appTheme(AppTheme theme) => activeTheme.value = theme;
 
   initAppTheme() {
     String theme = SettingsController().getAppActiveTheme();
@@ -141,7 +145,7 @@ class AppThemeController {
           dividerTheme: DividerThemeData(
             color: isBright ? Colors.grey[100] : Colors.grey[900],
           ),
-          cardTheme: CardTheme(color: primaryColor, elevation: 2),
+          cardTheme: CardThemeData(color: primaryColor, elevation: 2),
           splashFactory:
               NoSplash.splashFactory, //TODO volver a esto algun moment
           splashColor: secondaryColor.withOpacity(0.3),
@@ -193,4 +197,17 @@ class AppThemeController {
     ];
     return appThemes;
   }
+}
+
+/// A named app theme (replaces the AppTheme class from the old theme_provider package).
+class AppTheme {
+  const AppTheme({
+    required this.id,
+    required this.description,
+    required this.data,
+  });
+
+  final String id;
+  final String description;
+  final ThemeData data;
 }

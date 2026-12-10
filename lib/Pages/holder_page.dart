@@ -1,7 +1,6 @@
 // ignore_for_file: unused_import, prefer_const_literals_to_create_immutables, prefer_const_constructors
 
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:material_ui/material_ui.dart';
 import 'SettingsPages/settings_a_page.dart';
 import 'TimetablePages/Holidays/holidays_page.dart';
 import 'TimetablePages/Events/events_page.dart';

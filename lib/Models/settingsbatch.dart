@@ -1,7 +1,7 @@
   // ignore_for_file: unused_import, prefer_const_literals_to_create_immutables, prefer_const_constructors, prefer_interpolation_to_compose_strings, prefer_adjacent_string_concatenation
 
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:objectbox/objectbox.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart';

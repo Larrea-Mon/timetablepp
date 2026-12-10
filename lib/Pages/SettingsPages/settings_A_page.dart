@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:timetablepp/Pages/SettingsPages/settings_automute_page.dart';
 import 'package:timetablepp/Pages/SettingsPages/settings_debug_page.dart';
 import 'package:timetablepp/Pages/SettingsPages/settings_appearance_page.dart';

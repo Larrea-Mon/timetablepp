@@ -1,6 +1,6 @@
 // ignore_for_file:  prefer_final_fields, prefer_const_constructors, unused_field
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:timetablepp/Control/settings_controller.dart';
 import 'package:timetablepp/Models/holidayperiod.dart';
 import 'package:timetablepp/Models/lesson.dart';
